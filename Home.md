@@ -7,7 +7,7 @@ Materi COMP6106 bersumber dari:
 
 ### Martin Fowler
 
-[Klik disini untuk pembahasan smell Martin Fowler](src/fowler)
+[Klik disini untuk pembahasan smell Martin Fowler](Martin-Fowler-Code-Smells)
 
 Buku: Fowler, Martin. Refactoring: improving the design of existing code. Addison-Wesley Professional, 2018.
 
@@ -15,6 +15,8 @@ Code smell dari Martin Fowler akan dipelajari dan diuji di UTS. Code smell dari 
 
 
 ### Girish Suryanarayana, Ganesh Samarthyam and Tushar Sharma
+
+[Klik disini untuk pembahasan smell Girish Suryanarayana, dkk](Girish-Suryanarayana-Code-Smells)
 
 Buku: Suryanarayana, Girish, Ganesh Samarthyam, and Tushar Sharma. Refactoring for software design smells: managing technical debt. Morgan Kaufmann, 2014.
 
