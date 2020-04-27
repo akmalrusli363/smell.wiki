@@ -264,4 +264,4 @@ Dilakukan [Collapse Hierarchy](https://sourcemaking.com/refactoring/collapse-hie
 
 ### Referensi Gambar
 
-Semua gambar referensi mengikuti pictorial gambar pada **Refactoring.guru** dengan tetap mengutamakan link credit pada [sourcemaking.com](https://sourcemaking.com/refactoring/smells/) maupun [refactoring.guru](https://refactoring.guru/smells/)
+Semua gambar referensi mengikuti pictorial gambar pada **Refactoring.guru** (kecuali pada Duplicate Code, bersumber dari **sourcemaking**) dengan tetap mengutamakan link credit pada [sourcemaking.com](https://sourcemaking.com/refactoring/smells/) maupun [refactoring.guru](https://refactoring.guru/smells/)
