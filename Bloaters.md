@@ -10,6 +10,7 @@ Semua smell di dalam grup ini berkaitan dengan bagian code yang terlalu gemuk. B
 ## Long Method
 
 [sourcemaking](https://sourcemaking.com/refactoring/smells/long-method) |
+[refactoring.guru](https://refactoring.guru/smells/long-method) |
 [before](../tree/master/src/fowler/bloaters/long_method/before) |
 [after](../tree/master/src/fowler/bloaters/long_method/after)
 
@@ -33,9 +34,13 @@ Pada contoh [SemesterMenu.java](../tree/master/src/fowler/bloaters/long_method/b
 
 ### Penyelesaian
 
+![Potong method yang berkepanjangan menjadi beberapa method-method baru](https://refactoring.guru/images/refactoring/content/smells/long-method-02.png)
+
 Dilakukan [Extract Method](https://sourcemaking.com/refactoring/extract-method) pada method `menu`, `create`, dan `delete`.
 
 Lihat hasilnya di package [after](../tree/master/src/fowler/bloaters/long_method/after/SemesterMenu.java).
+
+![Jadilah submethod-submethod yang enak dibaca](https://refactoring.guru/images/refactoring/content/smells/long-method-03.png)
 
 Code di dalam method `menu` diekstrak menjadi `showSemesters()`, `printAndGetMenu()`, dan `showSemester()`.
 
@@ -49,12 +54,13 @@ Refactor pada contoh `SemesterMenu` ini belum selesai. Terdapat smell Large Clas
 ## Large Class
 
 [sourcemaking](https://sourcemaking.com/refactoring/smells/large-class) |
+[refactoring.guru](https://refactoring.guru/smells/large-class) |
 [before](https://github.com/mrp130/smell/tree/master/src/fowler/bloaters/large_class/before) |
 [after](https://github.com/mrp130/smell/tree/master/src/fowler/bloaters/large_class/after)
 
 ### Penjelasan Smell
 
-![Large Class bagaikan robot yang terlalu besar, multitasking, dan dianggap menakutkan.](https://refactoring.guru/images/refactoring/content/smells/large-class-01.png)
+![Large Class bagaikan robot yang terlalu besar, multitasking, dan dianggap menakutkan](https://refactoring.guru/images/refactoring/content/smells/large-class-01.png)
 
 > Bang, lu enggak capek ngerjain semua kerjaan dengan 12 tangan elu? Dikira Squidward bermutasi dengan Spongebob karena Sandy? Kami mau makai aja belepotan gara-gara badan monster elu!
 
@@ -65,6 +71,8 @@ Code yang mengandung Large Class berpotensi melanggar [Single Responsibility Pri
 Pada contoh [SemesterMenu.java](../tree/master/src/fowler/bloaters/large_class/before/SemesterMenu.java), class ini bukan hanya berurusan dengan menu dan input console untuk CRUD semester saja. Class ini juga pegang kendali untuk pembuatan vector semester. Class ini juga terbebani dengan banyaknya variasi cara input di method `getDateInput`, `getIntInput`, dan `getStringInput`.
 
 ### Penyelesaian
+
+![Potong class yang terlalu besar menjadi beberapa class](https://refactoring.guru/images/refactoring/content/smells/large-class-02.png)
 
 Dilakukan [Extract Class](https://sourcemaking.com/refactoring/extract-class) pada:
 
@@ -77,12 +85,15 @@ Dilakukan [Move Method](https://sourcemaking.com/refactoring/move-method) pada:
 - fungsi `showSemesters` menjadi `show` di class Semesters.
 - fungsi `isLabelUnique` pindah ke class Semesters.
 
+![Biarkan class-class pecahan menjalankan task sesuai kebutuhan](https://refactoring.guru/images/refactoring/content/smells/large-class-03.png)
+
 Lihat hasilnya di package [after](../tree/master/src/fowler/bloaters/large_class/after/SemesterMenu.java).
 
 
 ## Primitive Obsession
 
 [sourcemaking](https://sourcemaking.com/refactoring/smells/primitive-obsession) |
+[refactoring.guru](https://refactoring.guru/smells/primitive-obsession) |
 [before](../tree/master/src/fowler/bloaters/primitive_obsession/before) |
 [after](../tree/master/src/fowler/bloaters/primitive_obsession/after)
 
@@ -102,9 +113,13 @@ Selain itu, terdapat juga field `type` menggunakan String. Padahal value `type` 
 
 ### Penyelesaian
 
+![Susunlah class yang terdirikan atas object-object/variabel primitive](https://refactoring.guru/images/refactoring/content/smells/primitive-obsession-02.png)
+
 Dilakukan [Extract Class](https://sourcemaking.com/refactoring/extract-class) pada `name`, dibuatkan class baru bernama [FullName](../tree/master/src/fowler/bloaters/primitive_obsession/after/FullName.java). Kemudian [replace data value with object](https://sourcemaking.com/refactoring/replace-data-value-with-object) pada field `name` di class Mahasiswa.
 
-Untuk integer `dayOfBirth`, `monthOfBirth`, dan `yearOfBirth`, kita ganti menggunakan class java.util.Date bawaan dari Java.
+![Object class teratur, class lebih mudah menangani object](https://refactoring.guru/images/refactoring/content/smells/primitive-obsession-03.png)
+
+Untuk integer `dayOfBirth`, `monthOfBirth`, dan `yearOfBirth`, kita ganti menggunakan class `java.util.Date` bawaan dari Java.
 
 Untuk logic Greeter, kita gunakan [replace type code with state/strategy](https://sourcemaking.com/refactoring/replace-type-code-with-state-strategy).
 
@@ -112,6 +127,7 @@ Untuk logic Greeter, kita gunakan [replace type code with state/strategy](https:
 ## Long Parameter List
 
 [sourcemaking](https://sourcemaking.com/refactoring/smells/long-parameter-list) |
+[refactoring.guru](https://refactoring.guru/smells/long-parameter-list) |
 [before](../tree/master/src/fowler/bloaters/long_parameter_list/before) |
 [after](../tree/master/src/fowler/bloaters/long_parameter_list/after)
 
@@ -127,6 +143,8 @@ Perhatikan contoh [WalletNotification.java](../tree/master/src/fowler/bloaters/l
 
 ### Penyelesaian
 
+![Gunakan method call atau wakilkan sebagai object](https://refactoring.guru/images/refactoring/content/smells/long-parameter-list-02.png)
+
 Dilakukan [Preserve Whole Object](https://sourcemaking.com/refactoring/preserve-whole-object) pada method `balanceNotif` sehingga menjadi `balanceNotif(User user, int amount)`. Karena name, email, dan current balance bisa didapatkan langsung dari object user.
 
 ```java
@@ -139,6 +157,7 @@ public void balanceNotif(User user, int amount) {
 ## Data Clumps
 
 [sourcemaking](https://sourcemaking.com/refactoring/smells/data-clumps) |
+[refactoring.guru](https://refactoring.guru/smells/data-clumps) |
 [before](https://github.com/mrp130/smell/tree/master/src/fowler/bloaters/data_clumps/before) |
 [after](https://github.com/mrp130/smell/tree/master/src/fowler/bloaters/data_clumps/after)
 
@@ -154,9 +173,12 @@ Perhatikan class `Kelas` dan `Semester` di dalam package `before`. Pada kedua cl
 
 ### Penyelesaian
 
+![Fasilitaskan mereka, buat dia nyaman!](https://refactoring.guru/images/refactoring/content/smells/data-clumps-02.png)
+
 Karena selalu berbarengan, `start` dan `end` dipertimbangkan untuk digabung dalam class `DateRange`. Agar tidak hanya menjadi smell data class, kita dapat melengkapi class `DateRange` dengan behavior tertentu. Contohnya kita tambahkan validasi `start` tidak boleh melebihi `end`.
 
+---
 
-#### Referensi Gambar
+### Referensi Gambar
 
-[Refactoring.guru](https://refactoring.guru/smells/)
+Semua gambar referensi mengikuti pictorial gambar pada **Refactoring.guru** dengan tetap mengutamakan link credit pada [sourcemaking.com](https://sourcemaking.com/refactoring/smells/) maupun [refactoring.guru](https://refactoring.guru/smells/)
