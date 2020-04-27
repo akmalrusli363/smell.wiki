@@ -1,0 +1,12 @@
+- [Home](home)
+- [Martin Fowler Code Smells](Martin-Fowler-Code-Smells) ([repo](https://github.com/mrp130/smell/tree/master/src/fowler/))
+  - [Bloaters](bloaters)
+  - [Object-Orientation Abusers](object-orientation-abusers)
+  - [Change Preventers](change-preventers)
+  - [Dispensables](dispensables)
+  - [Couplers](couplers)
+- [Girish Suryanarayana Code Smells](Girish-Suryanarayana-Code-Smells) ([repo](https://github.com/mrp130/smell/tree/master/src/girish/))
+  - [Abstraction](Abstraction)
+  - Encapsulation
+  - Modularization
+  - Hirerarchy
