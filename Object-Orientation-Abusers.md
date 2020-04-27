@@ -8,10 +8,13 @@ Semua smell di dalam grup ini berkaitan dengan penerapan prinsip OOP yang kurang
 ## Switch Statements
 
 [sourcemaking](https://sourcemaking.com/refactoring/smells/switch-statements) |
+[refactoring.guru](https://refactoring.guru/smells/switch-statements) |
 [before](../tree/master/src/fowler/oo_abusers/switch_statements/before) |
 [after](../tree/master/src/fowler/oo_abusers/switch_statements/after)
 
 ### Penjelasan Smell
+
+![Semuanya bergantung pada 1 controller, menggantung dengan kabel](https://refactoring.guru/images/refactoring/content/smells/switch-statements-01.png)
 
 > Apa gunanya mati-matian ngoding switch-case kalo ujung-ujungnya dianggap jorok? Kan aku kan udah menciptakan inovasi istimewa biar programmer tinggal oper-operan ke method lain lalu kenapa enggan dengan diri anda?
 
@@ -54,6 +57,8 @@ Semakin sedikit kita menggunakan if-else di dalam code, maka akan semakin baik. 
 
 ### Penyelesaian
 
+![Lebih teratur, manfaatkan polymorphism atau factory untuk mengendalikan object](https://refactoring.guru/images/refactoring/content/smells/switch-statements-02.png)
+
 Untuk contoh kasus ini, kita melakukan tahapan berikut:
 
 1. [Replace Type Code with Subclasses](https://sourcemaking.com/refactoring/replace-type-code-with-subclasses)
@@ -63,8 +68,6 @@ Kita memiliki dua type code. `square` dan `triangle`. Oleh karena itu, kita buat
 2. [Replace Conditional with Polymorphism](https://sourcemaking.com/refactoring/replace-conditional-with-polymorphism)
 
 Setelah class `Square` dan `Triangle` sudah terbentuk. Logic print dari `ShapePrinter` dan logic menghitung karakter dari `CharNeededCounter` dipindahkan ke masing-masing class.
-
----
 
 Dengan begini, bila ada jenis baru, misalkan `Circle`, kita tinggal extends dari class `Shape`.
 
@@ -86,10 +89,13 @@ Di beberapa bahasa pemrograman, ada cara spesifik untuk mengakali menghilangkan 
 ## Temporary Field
 
 [sourcemaking](https://sourcemaking.com/refactoring/smells/temporary-field) |
+[refactoring.guru](https://refactoring.guru/smells/temporary-field) |
 [before](../tree/master/src/fowler/oo_abusers/switch_statements/before) |
 [after](../tree/master/src/fowler/oo_abusers/switch_statements/after)
 
 ### Penjelasan Smell
+
+![Satu gedung, kalo kepakai ya terpakai, kalo gk terpakai ya malas-malasan deh..](https://refactoring.guru/images/refactoring/content/smells/temporary-field-01.png)
 
 > Kalo ngoding di C (atau bahasa Procedural lainnya) kan kadang perlu buat variabel global scope, lalu kalo misalnya aku coba terapin ginian di OOP kenapa dibilang jorok? Ya kan ngoding di OOP dan Procedural beda mas! OOP ngoding per-satuan class dan object, kalo procedural ngoding per kit/procedure atau hal-hal yang diperlukan/diproses disitu.
 
@@ -122,7 +128,11 @@ BojekDriver seharusnya hanya memperdulikan data miliknya. Variabel f, g, dan h h
 
 ### Penyelesaian
 
+![Ajak variabel tersebut untuk menjalankan kesenangannya (halusnya pisah class)](https://refactoring.guru/images/refactoring/content/smells/temporary-field-02.png)
+
 Untuk contoh kasus ini, kita melakukan [Extract Class](https://sourcemaking.com/refactoring/extract-class)
+
+![Class kini tidak ada kaum rebahan, setiap variabel kini berada pada aktivitas yang diinginkan](https://refactoring.guru/images/refactoring/content/smells/temporary-field-03.png)
 
 Semua fungsi berkaitan dengan A* dan semua variabelnya kita usir ke class baru [AStar.java](../tree/master/src/fowler/oo_abusers/switch_statements/after/AStar.java).
 
@@ -138,11 +148,14 @@ Vector<Location> shortestPath(){
 ## Refused Bequest
 
 [sourcemaking](https://sourcemaking.com/refactoring/smells/refused-bequest) |
+[refactoring.guru](https://refactoring.guru/smells/refused-bequest) |
 [before](../tree/master/src/fowler/oo_abusers/refused_bequest/before) |
 [after](../tree/master/src/fowler/oo_abusers/refused_bequest/after) |
 [contoh alternatif](../tree/master/src/fowler/oo_abusers/refused_bequest_2/)
 
 ### Penjelasan Smell
+
+![Anjing sama apa dengan Kursi?](https://refactoring.guru/images/refactoring/content/smells/refused-bequest-01.png)
 
 > Aku pernah diminta untuk implement suatu abstract class namun saya rada-rada benci sama fitur yang enggan class ini pakai makanya saya `return null` aja atau lempar exception berupa `UnsupportedOperationException` karena dianggap useless bagi class itu. Lah kalo misalnya code saya dianggap jorok, lalu diapakan itu class yang saya implement dari abstract class? 
 
@@ -167,6 +180,8 @@ public E peek() {
 ```
 
 Namun, terdapat satu masalah. java.util.Vector memiliki banyak fungsi yang memungkinkan class melakukan manipulasi data di dalam array (misalnya bisa hapus data menggunakan indeks). Tentu saja ini melanggar prinsip LIFO (Last-In First-Out).
+
+![Ada penolakan inheritence dari kursi terhadap hewan](https://refactoring.guru/images/refactoring/content/smells/refused-bequest-02.png)
 
 Oleh karena itu, di class Stack, diakali dengan cara melakukan override pada masing-masing fungsi java.util.Vector yang tidak ingin digunakan, dan kita menghilangkan kinerjanya dengan cara menghapus pemanggilan super.
 
@@ -193,6 +208,8 @@ public synchronized E remove(int index) {
 Hal ini menjadi code smell **Refused Bequest**, karena class Stack menolak warisan dari class Vector.
 
 ### Penyelesaian
+
+![Pindahkan arah hieraki dan gantikan inheritence dengan delegasi!](https://refactoring.guru/images/refactoring/content/smells/refused-bequest-03.png)
 
 Untuk contoh kasus ini, kita melakukan [Replace Inheritance with Delegation](https://sourcemaking.com/refactoring/replace-inheritance-with-delegation).
 
@@ -228,10 +245,13 @@ Java sudah memiliki class Stack-nya sendiri di package `java.util`. Class Stack 
 ## Alternative Classes with Different Interfaces
 
 [sourcemaking](https://sourcemaking.com/refactoring/smells/alternative-classes-with-different-interfaces) |
+[refactoring.guru](https://refactoring.guru/smells/alternative-classes-with-different-interfaces) |
 [before](../tree/master/src/fowler/oo_abusers/alt_classes_with_dif_interfaces/before) |
 [after](../tree/master/src/fowler/oo_abusers/alt_classes_with_dif_interfaces/after)
 
 ### Penjelasan Smell
+
+![Beda perspektif, ada yang bilang mobil mainan, pickup, dan mobil sedan padahal semuanya sama kok](https://refactoring.guru/images/refactoring/content/smells/alternative-classes-with-different-interfaces-01.png)
 
 > Menebak smell dengan class yang sama namun beda interface atau abstract bisa jadi menandakan bahwa class tersebut diciptakan dengan kemiripan namun seharusnya bisa diciptakan inheritence. Entah developernya lupa kalo bisa dibuatin abstract/interface atau dia jangan-jangan copas lalu ganti nama methodnya?
 
@@ -263,6 +283,8 @@ public class PacMan {
 ```
 
 ### Penyelesaian
+
+![Be flexible dengan inheritence! Atau jika hanya perlu 1 class, pakailah 1 class saja!](https://refactoring.guru/images/refactoring/content/smells/alternative-classes-with-different-interfaces-02.png)
 
 Untuk contoh kasus ini, kita melakukan [Extract Superclass](https://sourcemaking.com/refactoring/extract-superclass). Kita membuat interface [Drawable.java](../tree/master/src/fowler/oo_abusers/alt_classes_with_dif_interfaces/after/Drawable.java) yang akan di-implement oleh kedua class.
 
