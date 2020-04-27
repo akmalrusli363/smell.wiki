@@ -7,7 +7,7 @@ Semua test case dalam repository ini menggunakan JUnit 5.
 ### Penjelasan Smell
 
 - [Bloaters](bloaters)
-- [Object-Orientation Abusers](object-oriented-abusers)
+- [Object-Orientation Abusers](object-orientation-abusers)
 - [Change Preventers](change-preventers)
 - [Dispensables](dispensables)
 - [Couplers](couplers)

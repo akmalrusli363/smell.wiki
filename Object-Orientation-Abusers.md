@@ -295,3 +295,9 @@ public interface Drawable {
 ```
 
 Pada class PacMan sebelumnya, nama fungsi adalah `draw`, sedangkan pada Ghost nama fungsi adalah `paint`. Dipilih salah satu dari kedua sinonim tersebut yang akan dipakai. Misal diputuskan `draw` yang dipakai sebagai nama method di interface `Drawable`, maka dilakukan [Rename Method](https://sourcemaking.com/refactoring/rename-method) pada fungsi `paint` di [Ghost](../tree/master/src/fowler/oo_abusers/alt_classes_with_dif_interfaces/after/Ghost.java).
+
+---
+
+### Referensi Gambar
+
+Semua gambar referensi mengikuti pictorial gambar pada **Refactoring.guru** dengan tetap mengutamakan link credit pada [sourcemaking.com](https://sourcemaking.com/refactoring/smells/) maupun [refactoring.guru](https://refactoring.guru/smells/)
