@@ -6,52 +6,18 @@ Semua smell di dalam grup ini berkaitan dengan bagian code yang terlalu gemuk. B
 - [Long Parameter List](#long_parameter-list)
 - [Data Clumps](#data-clumps)
 
-## Data Clumps
-
-[sourcemaking](https://sourcemaking.com/refactoring/smells/data-clumps) | [before](https://github.com/mrp130/smell/tree/master/src/fowler/bloaters/data_clumps/before) | [after](https://github.com/mrp130/smell/tree/master/src/fowler/bloaters/data_clumps/after)
-
-### Penjelasan Smell
-
-Smell ini terjadi ketika ada beberapa field atau parameter method yang selalu dipakai atau dioper bersama-sama. Bila terjadi hal seperti ini, berarti variabel-variabel ini bisa dipertimbangkan untuk digabungkan langsung dalam satu class.
-
-Perhatikan class `Kelas` dan `Semester` di dalam package `before`. Pada kedua class ini, terdapat Date `start` dan `end`.
-
-### Penyelesaian
-
-Karena selalu berbarengan, `start` dan `end` dipertimbangkan untuk digabung dalam class `DateRange`. Agar tidak hanya menjadi smell data class, kita dapat melengkapi class `DateRange` dengan behavior tertentu. Contohnya kita tambahkan validasi `start` tidak boleh melebihi `end`.
-
-
-## Large Class
-
-[sourcemaking](https://sourcemaking.com/refactoring/smells/large-class) | [before](https://github.com/mrp130/smell/tree/master/src/fowler/bloaters/large_class/before) | [after](https://github.com/mrp130/smell/tree/master/src/fowler/bloaters/large_class/after)
-
-### Penjelasan Smell
-
-Smell ini terjadi ketika ada sebuah class yang memiliki terlalu banyak method dan/atau line of code.
-
-Code yang mengandung Large Class berpotensi melanggar [Single Responsibility Principle](https://en.wikipedia.org/wiki/Single-responsibility_principle) bila terdapat terlalu banyak jenis tanggungjawab yang dilakukan oleh satu class. Bila Large Class disertai dengan pelanggaran SRP, maka terjadi juga smell Divergent Change.
-
-Pada contoh [SemesterMenu.java](../tree/master/src/fowler/bloaters/large_class/before/SemesterMenu.java), class ini bukan hanya berurusan dengan menu dan input console untuk CRUD semester saja. Class ini juga pegang kendali untuk pembuatan vector semester. Class ini juga terbebani dengan banyaknya variasi cara input di method `getDateInput`, `getIntInput`, dan `getStringInput`.
-
-### Penyelesaian
-
-Dilakukan [Extract Class](https://sourcemaking.com/refactoring/extract-class) pada:
-
-- vector Semester dan validasi-validasinya diekstrak ke class baru bernama [Semesters](../tree/master/src/fowler/bloaters/large_class/after/Semesters.java).
-- fungsi `getDateInput`, `getIntInput`, dan `getStringInput` dibuat menjadi 3 class yang terpisah. Lalu [Extract Superclass](https://sourcemaking.com/refactoring/extract-superclass) menjadi abstract class Console.
-
-Dilakukan [Move Method](https://sourcemaking.com/refactoring/move-method) pada:
-
-- fungsi `showSemester` menjadi `toString` di class Semester.
-- fungsi `showSemesters` menjadi `show` di class Semesters.
-- fungsi `isLabelUnique` pindah ke class Semesters.
-
-Lihat hasilnya di package [after](../tree/master/src/fowler/bloaters/large_class/after/SemesterMenu.java).
-
 
 ## Long Method
 
-[sourcemaking](https://sourcemaking.com/refactoring/smells/long-method) | [before](../tree/master/src/fowler/bloaters/long_method/before) | [after](../tree/master/src/fowler/bloaters/long_method/after)
+[sourcemaking](https://sourcemaking.com/refactoring/smells/long-method) |
+[before](../tree/master/src/fowler/bloaters/long_method/before) |
+[after](../tree/master/src/fowler/bloaters/long_method/after)
+
+### Penjelasan 
+
+![Long Method bagaikan gulungan struk yang panjang tiada akhir](https://refactoring.guru/images/refactoring/content/smells/long-method-01.png)
+
+> Long Method bagaikan gulungan struk yang panjang tiada akhir, dikira mau ikut lomba struk terpanjang macam kayak Al*amart apa? Atau mau nantang Edho Zell buat borong semua barang di Indom**et?
 
 ### Penjelasan Smell
 
@@ -80,32 +46,51 @@ Untuk method create, delete, dan bagian code input menu. Kita dapat melihat terd
 Refactor pada contoh `SemesterMenu` ini belum selesai. Terdapat smell Large Class yang akan diurus [disini](../large_class).
 
 
-## Long Parameter List
+## Large Class
 
-[sourcemaking](https://sourcemaking.com/refactoring/smells/long-parameter-list) | [before](../tree/master/src/fowler/bloaters/long_parameter_list/before) | [after](../tree/master/src/fowler/bloaters/long_parameter_list/after)
+[sourcemaking](https://sourcemaking.com/refactoring/smells/large-class) |
+[before](https://github.com/mrp130/smell/tree/master/src/fowler/bloaters/large_class/before) |
+[after](https://github.com/mrp130/smell/tree/master/src/fowler/bloaters/large_class/after)
 
 ### Penjelasan Smell
 
-Smell ini terjadi ketika ada method yang memiliki jumlah parameter yang terlalu banyak. Hal ini membuat code menjadi sulit dibaca dan juga menyebabkan *cognitive overload* pada programmer karena ada beban memori harus mengingat-ingat letak parameter. Lebih berbahayanya lagi jika parameter memiliki tipe data yang sama. Bisa saja tidak sengaja tertukar posisinya.
+![Large Class bagaikan robot yang terlalu besar, multitasking, dan dianggap menakutkan.](https://refactoring.guru/images/refactoring/content/smells/large-class-01.png)
 
-Perhatikan contoh [WalletNotification.java](../tree/master/src/fowler/bloaters/long_parameter_list/before/WalletNotification.java). Terdapat method `balanceNotif(String name, String email, int amount, int current)`.
+> Bang, lu enggak capek ngerjain semua kerjaan dengan 12 tangan elu? Dikira Squidward bermutasi dengan Spongebob karena Sandy? Kami mau makai aja belepotan gara-gara badan monster elu!
+
+Smell ini terjadi ketika ada sebuah class yang memiliki terlalu banyak method dan/atau line of code.
+
+Code yang mengandung Large Class berpotensi melanggar [Single Responsibility Principle](https://en.wikipedia.org/wiki/Single-responsibility_principle) bila terdapat terlalu banyak jenis tanggungjawab yang dilakukan oleh satu class. Bila Large Class disertai dengan pelanggaran SRP, maka terjadi juga smell Divergent Change.
+
+Pada contoh [SemesterMenu.java](../tree/master/src/fowler/bloaters/large_class/before/SemesterMenu.java), class ini bukan hanya berurusan dengan menu dan input console untuk CRUD semester saja. Class ini juga pegang kendali untuk pembuatan vector semester. Class ini juga terbebani dengan banyaknya variasi cara input di method `getDateInput`, `getIntInput`, dan `getStringInput`.
 
 ### Penyelesaian
 
-Dilakukan [Preserve Whole Object](https://sourcemaking.com/refactoring/preserve-whole-object) pada method `balanceNotif` sehingga menjadi `balanceNotif(User user, int amount)`. Karena name, email, dan current balance bisa didapatkan langsung dari object user.
+Dilakukan [Extract Class](https://sourcemaking.com/refactoring/extract-class) pada:
 
-```java
-public void balanceNotif(User user, int amount) {
-  ...
-}
-```
+- vector Semester dan validasi-validasinya diekstrak ke class baru bernama [Semesters](../tree/master/src/fowler/bloaters/large_class/after/Semesters.java).
+- fungsi `getDateInput`, `getIntInput`, dan `getStringInput` dibuat menjadi 3 class yang terpisah. Lalu [Extract Superclass](https://sourcemaking.com/refactoring/extract-superclass) menjadi abstract class Console.
+
+Dilakukan [Move Method](https://sourcemaking.com/refactoring/move-method) pada:
+
+- fungsi `showSemester` menjadi `toString` di class Semester.
+- fungsi `showSemesters` menjadi `show` di class Semesters.
+- fungsi `isLabelUnique` pindah ke class Semesters.
+
+Lihat hasilnya di package [after](../tree/master/src/fowler/bloaters/large_class/after/SemesterMenu.java).
 
 
 ## Primitive Obsession
 
-[sourcemaking](https://sourcemaking.com/refactoring/smells/primitive-obsession) | [before](../tree/master/src/fowler/bloaters/primitive_obsession/before) | [after](../tree/master/src/fowler/bloaters/primitive_obsession/after)
+[sourcemaking](https://sourcemaking.com/refactoring/smells/primitive-obsession) |
+[before](../tree/master/src/fowler/bloaters/primitive_obsession/before) |
+[after](../tree/master/src/fowler/bloaters/primitive_obsession/after)
 
 ### Penjelasan Smell
+
+![Primitive Obsession bagaikan kita masih SD](https://refactoring.guru/images/refactoring/content/smells/primitive-obsession-01.png)
+
+> Ini tahun 1987 atau 2020? Ngoding aja cuma pakai `int`, `float`, `char`, sama `boolean` doang buat ngoding. Dikira masih belajar ngoding di SMP/SMA apa?
 
 Smell ini terjadi ketika ada field atau parameter yang memakai tipe data primitif, padahal behavior-nya lebih daripada tipe data yang ia gunakan.
 
@@ -122,3 +107,56 @@ Dilakukan [Extract Class](https://sourcemaking.com/refactoring/extract-class) pa
 Untuk integer `dayOfBirth`, `monthOfBirth`, dan `yearOfBirth`, kita ganti menggunakan class java.util.Date bawaan dari Java.
 
 Untuk logic Greeter, kita gunakan [replace type code with state/strategy](https://sourcemaking.com/refactoring/replace-type-code-with-state-strategy).
+
+
+## Long Parameter List
+
+[sourcemaking](https://sourcemaking.com/refactoring/smells/long-parameter-list) |
+[before](../tree/master/src/fowler/bloaters/long_parameter_list/before) |
+[after](../tree/master/src/fowler/bloaters/long_parameter_list/after)
+
+### Penjelasan Smell
+
+![Penuh sesak pokoknya](https://refactoring.guru/images/refactoring/content/smells/long-parameter-list-01.png)
+
+> Pengen naik angkot berharap kosong malah penuh. Aku pengen skip malah disuruh naik, udah gitu kiri kanan kursi harus muat 6-7 pula (Gran Max muat 5-6)! Belum depan berdua, udah kayak apa ini angkot? Aku nemuin code ginian rasanya suruh masukkin data-data yang lagi-lagi ribetin projectnya lagi. RIBET!! RIBET!!!
+
+Smell ini terjadi ketika ada method yang memiliki jumlah parameter yang terlalu banyak. Hal ini membuat code menjadi sulit dibaca dan juga menyebabkan *cognitive overload* pada programmer karena ada beban memori harus mengingat-ingat letak parameter. Lebih berbahayanya lagi jika parameter memiliki tipe data yang sama. Bisa saja tidak sengaja tertukar posisinya.
+
+Perhatikan contoh [WalletNotification.java](../tree/master/src/fowler/bloaters/long_parameter_list/before/WalletNotification.java). Terdapat method `balanceNotif(String name, String email, int amount, int current)`.
+
+### Penyelesaian
+
+Dilakukan [Preserve Whole Object](https://sourcemaking.com/refactoring/preserve-whole-object) pada method `balanceNotif` sehingga menjadi `balanceNotif(User user, int amount)`. Karena name, email, dan current balance bisa didapatkan langsung dari object user.
+
+```java
+public void balanceNotif(User user, int amount) {
+  ...
+}
+```
+
+
+## Data Clumps
+
+[sourcemaking](https://sourcemaking.com/refactoring/smells/data-clumps) |
+[before](https://github.com/mrp130/smell/tree/master/src/fowler/bloaters/data_clumps/before) |
+[after](https://github.com/mrp130/smell/tree/master/src/fowler/bloaters/data_clumps/after)
+
+### Penjelasan Smell
+
+![Data Clump joget dangdut indo remix](https://refactoring.guru/images/refactoring/content/smells/data-clumps-01.png)
+
+> Data Clump itu bagaikan bucin.. Giliran butuh dibujuk semuanya, kalo enggak ya sudah :sob:
+
+Smell ini terjadi ketika ada beberapa field atau parameter method yang selalu dipakai atau dioper bersama-sama. Bila terjadi hal seperti ini, berarti variabel-variabel ini bisa dipertimbangkan untuk digabungkan langsung dalam satu class.
+
+Perhatikan class `Kelas` dan `Semester` di dalam package `before`. Pada kedua class ini, terdapat Date `start` dan `end`.
+
+### Penyelesaian
+
+Karena selalu berbarengan, `start` dan `end` dipertimbangkan untuk digabung dalam class `DateRange`. Agar tidak hanya menjadi smell data class, kita dapat melengkapi class `DateRange` dengan behavior tertentu. Contohnya kita tambahkan validasi `start` tidak boleh melebihi `end`.
+
+
+#### Referensi Gambar
+
+[Refactoring.guru](https://refactoring.guru/smells/)
