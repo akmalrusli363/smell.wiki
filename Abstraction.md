@@ -1,3 +1,5 @@
+![Girish abstraction smell](img/girish/abstraction.png)
+
 Semua smell di dalam grup ini berkaitan dengan kesalahan dalam mendesain abstraksi.
 
 - [Missing Abstraction](#missing-abstraction)
@@ -8,7 +10,30 @@ Semua smell di dalam grup ini berkaitan dengan kesalahan dalam mendesain abstrak
 - [Unutilized Abstraction](#unutilized-abstraction)
 - [Duplicate Abstraction](#duplicate-abstraction)
 
-![Girish abstraction smell](https://raw.githubusercontent.com/mrp130/smell/master/src/girish/abstraction/abstraction.png)
+
+### Prinsip abstraction
+
+![Girish abstraction principles](img/girish/abstraction_principles.png)
+
+Menurut Girish Suryanarayana dkk, terdapat 5 prinsip abstraction yaitu:
+
+- **Provide a crisp conceptual boundary and an identity** - Adanya boundary yang jelas.
+- **Map domain entities** - Pemilihan kata yang tepat terhadap domain.
+- **Ensure coherence and completeness** - Berikan detail kelas yang selengkap-lengkapnya dan koheren (termasuk pasangan/lawan kata).
+- **Assign single and meaningful responsibility** - Hanya memegang 1 tanggungjawab penting dalam 1 class.
+- **Avoid duplication** - Hindari duplikat nama atau implementasi dalam abstraksi.
+
+Berdasarkan pada pengamatan abstraction smell, terdapat pelanggaran prinsip abstraction antara lain:
+
+| Abstraction Smell | Pelanggaran abstraction principles |
+| --- | --- |
+| Missing Abstraction | Provide a crisp conceptual boundary and a unique identity |
+| Imperative Abstraction | Map domain entities |
+| Incomplete Abstraction | Ensure coherence and completeness |
+| Multifaceted Abstraction | Assign single and meaningful responsibility |
+| Unnecessary Abstraction | Assign single and meaningful responsibility |
+| Unutilized Abstraction | Assign single and meaningful responsibility |
+| Duplicate Abstraction | Avoid duplication |
 
 
 ## Missing Abstraction
@@ -81,7 +106,7 @@ Smell ini terjadi ketika ada sebuah method yang secara logika harusnya punya pas
 
 Contoh pasangan di buku Girish:
 
-![pair example](https://raw.githubusercontent.com/mrp130/smell/master/src/girish/abstraction/incomplete/example.png)
+![pair example](img/girish/abstraction/word-pair-example.png)
 
 
 ### Contoh
@@ -96,7 +121,7 @@ Tentunya class ini terlihat aneh karena hanya ada fungsi setter tanpa getter (at
 
 Dilengkapi dengan menambahkan `getAuthor()`.
 
-Contoh lain yang menarik, Suryanarayana et al. mempermasalahkan code di dalam Java: interface [javax.swing.ButtonModel](https://docs.oracle.com/javase/7/docs/api/javax/swing/ButtonModel.html). 
+Contoh lain yang menarik, Suryanarayana et al. mempermasalahkan code di dalam Java: interface [javax.swing.ButtonModel](https://docs.oracle.com/javase/7/docs/api/javax/swing/ButtonModel.html).
 
 Perhatikan methods yang disediakan pada interface ButtonModel. Semuanya berpasangan, misal `setPressed()` berpasangan dengan `isPressed()`. Namun, terdapat method `setGroup()` tidak memiliki pasangan.
 
@@ -108,7 +133,7 @@ Hal ini terpaksa dilakukan Java karena bila mereka menambahkan `getGroup` di int
 
 ### When to Ignore
 
-Bukan termasuk smell bila memang developer **sengaja** menghilangkan pasangannya. 
+Bukan termasuk smell bila memang developer **sengaja** menghilangkan pasangannya.
 
 Contohnya, class memang sengaja dibuat hanya punya getter tanpa setter karena atribut read-only.
 
@@ -117,7 +142,7 @@ Contoh lain, pada Java, class dibuat hanya punya constructor saja tanpa destruct
 
 ## Multifaceted Abstraction
 
-Smell ini terjadi ketika ada class yang memiliki lebih dari satu tanggungjawab (violasi SRP). 
+Smell ini terjadi ketika ada class yang memiliki lebih dari satu tanggungjawab (violasi SRP).
 
 Smell ini mirip dengan smell divergent change Martin Fowler. Biasanya divergent change disertai juga dengan smell large class.
 
@@ -131,7 +156,7 @@ Smell ini mirip dengan smell divergent change Martin Fowler. Biasanya divergent 
 
 #### Masalah
 
-Perhatikan class [Rectangle](../master/src/girish/abstraction/multifaceted/before/Rectangle.java) di package `before`. Disana terdapat field `width` dan `weight`. Terdapat method `area()` dan `perimeter()`. Dan juga terdapat method `print(String style)`. 
+Perhatikan class [Rectangle](../master/src/girish/abstraction/multifaceted/before/Rectangle.java) di package `before`. Disana terdapat field `width` dan `weight`. Terdapat method `area()` dan `perimeter()`. Dan juga terdapat method `print(String style)`.
 
 Pada umumnya, domain logic dan presentation logic dipisah. Kita bisa berargumen bahwa class Rectangle memiliki dua tanggungjawab, yaitu mengurus kalkulasi Rectangle dan juga mengatur tampilan Rectangle ke dalam console.
 
@@ -194,7 +219,7 @@ public class Foo {
 
 Bila menggunakan Eclipse IDE, code yang sudah ditandai `deprecated` akan diberi tanda coret.
 
-![](https://raw.githubusercontent.com/mrp130/smell/master/src/girish/abstraction/unutilized/deprecated.png)
+![Eclipse class  deprecation](img/girish/abstraction/deprecated.png)
 
 
 ### Tambahan
