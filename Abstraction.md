@@ -25,15 +25,15 @@ Menurut Girish Suryanarayana dkk, terdapat 5 prinsip abstraction yaitu:
 
 Berdasarkan pada pengamatan abstraction smell, terdapat pelanggaran prinsip abstraction antara lain:
 
-| Abstraction Smell | Pelanggaran abstraction principles |
-| --- | --- |
-| Missing Abstraction | Provide a crisp conceptual boundary and a unique identity |
-| Imperative Abstraction | Map domain entities |
-| Incomplete Abstraction | Ensure coherence and completeness |
-| Multifaceted Abstraction | Assign single and meaningful responsibility |
-| Unnecessary Abstraction | Assign single and meaningful responsibility |
-| Unutilized Abstraction | Assign single and meaningful responsibility |
-| Duplicate Abstraction | Avoid duplication |
+| Abstraction smell | Pelanggaran prinsip abstraction | Penyebab | Martin Fowler smells |
+| --- | --- | --- | --- |
+| Missing Abstraction | Provide a crisp conceptual boundary and a unique identity | Pemakaian komponen-komponen data/string tanpa membuatkan object class | Primitive Obsession, Data Clumps |
+| Imperative Abstraction | Map domain entities | Proses dijadikan class, pemikiran Procedural dalam Object-oriented programming | Lazy Class *(Potentially)* |
+| Incomplete Abstraction | Ensure coherence and completeness | Tidak ada pasang/lawan kata domain | - |
+| Multifaceted Abstraction | Assign single and meaningful responsibility | Satu class memegang > 1 tanggungjawab | Divergent Changes + Large Class |
+| Unnecessary Abstraction | Assign single and meaningful responsibility | Pembuatan class yang seharusnya tidak diperlukan (alias overengineering) | Speculative Generalities |
+| Unutilized Abstraction | Assign single and meaningful responsibility | Ada class yang tidak terpakai sama sekali | Dead Code |
+| Duplicate Abstraction | Avoid duplication | Ada method/implementasi yang sama antar class | Alternative Classes with Different Interfaces |
 
 
 ## Missing Abstraction
