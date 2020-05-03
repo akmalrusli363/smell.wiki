@@ -1,4 +1,4 @@
-![Girish abstraction smell](img/girish/abstraction.png)
+![Girish abstraction smell](img/girish/abstraction.png "Girish abstraction smell")
 
 Semua smell di dalam grup ini berkaitan dengan kesalahan dalam mendesain abstraksi.
 
@@ -13,7 +13,7 @@ Semua smell di dalam grup ini berkaitan dengan kesalahan dalam mendesain abstrak
 
 ### Prinsip abstraction
 
-![Girish abstraction principles](img/girish/abstraction_principles.png)
+![Girish abstraction principles](img/girish/abstraction_principles.png "Girish abstraction principles")
 
 Menurut Girish Suryanarayana dkk, terdapat 5 prinsip abstraction yaitu:
 

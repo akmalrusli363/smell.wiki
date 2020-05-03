@@ -1,3 +1,4 @@
+
 Semua smell di dalam grup ini berkaitan dengan penerapan prinsip OOP yang kurang tepat.
 
 - [Switch Statements](#switch-statements)
@@ -14,13 +15,13 @@ Semua smell di dalam grup ini berkaitan dengan penerapan prinsip OOP yang kurang
 
 ### Penjelasan Smell
 
-![Semuanya bergantung pada 1 controller, menggantung dengan kabel](https://refactoring.guru/images/refactoring/content/smells/switch-statements-01.png)
+![Depedencies of the object through a controller](https://refactoring.guru/images/refactoring/content/smells/switch-statements-01.png "Semuanya bergantung pada 1 controller, menggantung dengan kabel")
 
 > Apa gunanya mati-matian ngoding switch-case kalo ujung-ujungnya dianggap jorok? Kan aku kan udah menciptakan inovasi istimewa biar programmer tinggal oper-operan ke method lain lalu kenapa enggan dengan diri anda?
 
 Dalam kasus smell tersebut terdapat pemakaian switch atau if-else untuk menentukan alur operasi.
 
-Apalagi hal ini memang dianggap pro-kontra terutama jika anda ingin melakukan tindakan antar object ataupun sekedar oper-operan method. Namun biasanya penggunaan switch-case ini diharamkan jika anda melakukan hal ini untuk deklarasi atau kasus yang melibatkan inheritence.
+Apalagi hal ini memang dianggap pro-kontra terutama jika anda ingin melakukan tindakan antar object ataupun sekedar oper-operan method. Namun biasanya penggunaan switch-case ini diharamkan jika anda melakukan hal ini untuk deklarasi atau kasus yang melibatkan inheritance.
 
 Tidak semua switch atau if-else itu berbahaya. Perlu dipertimbangkan apakah akan terjadi violasi terhadap OCP ([Open Closed Principle](https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle)).
 
@@ -57,7 +58,7 @@ Semakin sedikit kita menggunakan if-else di dalam code, maka akan semakin baik. 
 
 ### Penyelesaian
 
-![Lebih teratur, manfaatkan polymorphism atau factory untuk mengendalikan object](https://refactoring.guru/images/refactoring/content/smells/switch-statements-02.png)
+![Control the object](https://refactoring.guru/images/refactoring/content/smells/switch-statements-02.png "Lebih teratur, manfaatkan polymorphism atau factory untuk mengendalikan object")
 
 Untuk contoh kasus ini, kita melakukan tahapan berikut:
 
@@ -95,7 +96,7 @@ Di beberapa bahasa pemrograman, ada cara spesifik untuk mengakali menghilangkan 
 
 ### Penjelasan Smell
 
-![Satu gedung, kalo kepakai ya terpakai, kalo gk terpakai ya malas-malasan deh..](https://refactoring.guru/images/refactoring/content/smells/temporary-field-01.png)
+![The place where laziness happens](https://refactoring.guru/images/refactoring/content/smells/temporary-field-01.png "Dimana method memakai variabel, disitulah mereka berada")
 
 > Kalo ngoding di C (atau bahasa Procedural lainnya) kan kadang perlu buat variabel global scope, lalu kalo misalnya aku coba terapin ginian di OOP kenapa dibilang jorok? Ya kan ngoding di OOP dan Procedural beda mas! OOP ngoding per-satuan class dan object, kalo procedural ngoding per kit/procedure atau hal-hal yang diperlukan/diproses disitu.
 
@@ -128,11 +129,11 @@ BojekDriver seharusnya hanya memperdulikan data miliknya. Variabel f, g, dan h h
 
 ### Penyelesaian
 
-![Ajak variabel tersebut untuk menjalankan kesenangannya (halusnya pisah class)](https://refactoring.guru/images/refactoring/content/smells/temporary-field-02.png)
+![Do an activity](https://refactoring.guru/images/refactoring/content/smells/temporary-field-02.png "Ajak variabel tersebut untuk menjalankan kesenangannya (halusnya pisah class)")
 
 Untuk contoh kasus ini, kita melakukan [Extract Class](https://sourcemaking.com/refactoring/extract-class)
 
-![Class kini tidak ada kaum rebahan, setiap variabel kini berada pada aktivitas yang diinginkan](https://refactoring.guru/images/refactoring/content/smells/temporary-field-03.png)
+![Each class has activities](https://refactoring.guru/images/refactoring/content/smells/temporary-field-03.png "Class kini tidak ada variabel pemalas, setiap variabel kini berada pada aktivitas yang diinginkan")
 
 Semua fungsi berkaitan dengan A* dan semua variabelnya kita usir ke class baru [AStar.java](../tree/master/src/fowler/oo_abusers/switch_statements/after/AStar.java).
 
@@ -155,13 +156,13 @@ Vector<Location> shortestPath(){
 
 ### Penjelasan Smell
 
-![Anjing sama apa dengan Kursi?](https://refactoring.guru/images/refactoring/content/smells/refused-bequest-01.png)
+![Equity problems](https://refactoring.guru/images/refactoring/content/smells/refused-bequest-01.png "Anjing sama apa dengan Kursi? Itulah mengapa setiap object memiliki karakteristik yang berbeda")
 
-> Aku pernah diminta untuk implement suatu abstract class namun saya rada-rada benci sama fitur yang enggan class ini pakai makanya saya `return null` aja atau lempar exception berupa `UnsupportedOperationException` karena dianggap useless bagi class itu. Lah kalo misalnya code saya dianggap jorok, lalu diapakan itu class yang saya implement dari abstract class? 
+> Aku pernah diminta untuk implement suatu abstract class namun saya rada-rada benci sama fitur yang enggan class ini pakai makanya saya `return null` aja atau lempar exception berupa `UnsupportedOperationException` karena dianggap useless bagi class itu. Lah kalo misalnya code saya dianggap jorok, lalu diapakan itu class yang saya implement dari abstract class?
 
 Refused bequest arti harafiahnya adalah "menolak warisan". Dalam smell ini, sebuah class turunan tidak memakai seluruh method hasil extendsnya. Hal ini mengarah ke violasi LSP dan/atau ISP.
 
-Dalam contoh kasus, terdapat class [Stack.java](../tree/master/src/fowler/oo_abusers/refused_bequestbefore/Stack.java) yang melakukan extends terhadap `java.util.Vector`. Untuk pembahasan alternatif yaitu mengenai inheritence Rectangle terhadap Square, dapat dilihat melalui [link ini](../tree/master/src/fowler/oo_abusers/refused_bequest_2/).
+Dalam contoh kasus, terdapat class [Stack.java](../tree/master/src/fowler/oo_abusers/refused_bequestbefore/Stack.java) yang melakukan extends terhadap `java.util.Vector`. Untuk pembahasan alternatif yaitu mengenai inheritance Rectangle terhadap Square, dapat dilihat melalui [link ini](../tree/master/src/fowler/oo_abusers/refused_bequest_2/).
 
 Di dalam class [Stack](../tree/master/src/fowler/oo_abusers/refused_bequestbefore/Stack.java), terdapat fungsi standar sebuah stack LIFO. yaitu: pop, push, dan peek.
 
@@ -181,7 +182,7 @@ public E peek() {
 
 Namun, terdapat satu masalah. java.util.Vector memiliki banyak fungsi yang memungkinkan class melakukan manipulasi data di dalam array (misalnya bisa hapus data menggunakan indeks). Tentu saja ini melanggar prinsip LIFO (Last-In First-Out).
 
-![Ada penolakan inheritence dari kursi terhadap hewan](https://refactoring.guru/images/refactoring/content/smells/refused-bequest-02.png)
+![Wrong inheritancy of animal and chair](https://refactoring.guru/images/refactoring/content/smells/refused-bequest-02.png "Ada penolakan inheritance dari kursi terhadap hewan")
 
 Oleh karena itu, di class Stack, diakali dengan cara melakukan override pada masing-masing fungsi java.util.Vector yang tidak ingin digunakan, dan kita menghilangkan kinerjanya dengan cara menghapus pemanggilan super.
 
@@ -209,7 +210,7 @@ Hal ini menjadi code smell **Refused Bequest**, karena class Stack menolak waris
 
 ### Penyelesaian
 
-![Pindahkan arah hieraki dan gantikan inheritence dengan delegasi!](https://refactoring.guru/images/refactoring/content/smells/refused-bequest-03.png)
+![Change inheritance into delegation](https://refactoring.guru/images/refactoring/content/smells/refused-bequest-03.png "Pindahkan arah hierarki dan gantikan inheritence dengan delegasi!")
 
 Untuk contoh kasus ini, kita melakukan [Replace Inheritance with Delegation](https://sourcemaking.com/refactoring/replace-inheritance-with-delegation).
 
@@ -251,9 +252,9 @@ Java sudah memiliki class Stack-nya sendiri di package `java.util`. Class Stack 
 
 ### Penjelasan Smell
 
-![Beda perspektif, ada yang bilang mobil mainan, pickup, dan mobil sedan padahal semuanya sama kok](https://refactoring.guru/images/refactoring/content/smells/alternative-classes-with-different-interfaces-01.png)
+![Class with diffrent perspectives](https://refactoring.guru/images/refactoring/content/smells/alternative-classes-with-different-interfaces-01.png "Beda perspektif, ada yang bilang mobil mainan, pickup, dan mobil sedan padahal semuanya sama kok")
 
-> Menebak smell dengan class yang sama namun beda interface atau abstract bisa jadi menandakan bahwa class tersebut diciptakan dengan kemiripan namun seharusnya bisa diciptakan inheritence. Entah developernya lupa kalo bisa dibuatin abstract/interface atau dia jangan-jangan copas lalu ganti nama methodnya?
+> Menebak smell dengan class yang sama namun beda interface atau abstract bisa jadi menandakan bahwa class tersebut diciptakan dengan kemiripan namun seharusnya bisa diciptakan inheritance. Entah developernya lupa kalo bisa dibuatin abstract/interface atau dia jangan-jangan copas lalu ganti nama methodnya?
 
 Ada beberapa class yang memiliki fungsi yang sama, namun tidak datang dari interface atau abstract class.
 
@@ -284,7 +285,7 @@ public class PacMan {
 
 ### Penyelesaian
 
-![Be flexible dengan inheritence! Atau jika hanya perlu 1 class, pakailah 1 class saja!](https://refactoring.guru/images/refactoring/content/smells/alternative-classes-with-different-interfaces-02.png)
+![Fix with inheritance](https://refactoring.guru/images/refactoring/content/smells/alternative-classes-with-different-interfaces-02.png "Be flexible dengan inheritance! Atau jika hanya perlu 1 class, pakailah 1 class saja!")
 
 Untuk contoh kasus ini, kita melakukan [Extract Superclass](https://sourcemaking.com/refactoring/extract-superclass). Kita membuat interface [Drawable.java](../tree/master/src/fowler/oo_abusers/alt_classes_with_dif_interfaces/after/Drawable.java) yang akan di-implement oleh kedua class.
 

@@ -17,7 +17,7 @@ Semua smell di dalam grup ini berkaitan dengan bagian-bagian code kurang berguna
 
 ### Penjelasan Smell
 
-![Code penuh sarat akan komentar untuk menutupi kejorokannya](https://refactoring.guru/images/refactoring/content/smells/comments-01.png)
+![Code berisi comment](https://refactoring.guru/images/refactoring/content/smells/comments-01.png "Code penuh sarat akan komentar untuk menutupi kejorokannya")
 
 > Kan aku kasih comment biar programmer bisa mengerti jalan program/algoritma yang ingin saya terapkan. Lalu kenapa disebut sampah? Tanya kenapa?
 
@@ -43,7 +43,7 @@ Lebih parahnya, terdapat hidden-side-effect pada fungsi `printMenu`. Di komentar
 
 ### Penyelesaian
 
-![Sikat comment!](https://refactoring.guru/images/refactoring/content/smells/comments-02.png)
+![Sikat comment!](https://refactoring.guru/images/refactoring/content/smells/comments-02.png "Sikat dan buang comment dari code!")
 
 Dilakukan [extract method](https://sourcemaking.com/refactoring/extract-method) pada bagian-bagian di dalam fungsi, dan dilakukan [rename method](https://sourcemaking.com/refactoring/rename-method) pada fungsi `printMenu` menjadi `printMenuAndGetInput`.
 
@@ -57,7 +57,7 @@ Dilakukan [extract method](https://sourcemaking.com/refactoring/extract-method) 
 
 ### Penjelasan Smell
 
-![Duplikasi Code](https://sourcemaking.com/images/refactoring-illustrations/duplicate-code-1.png)
+![Duplikasi Code](https://sourcemaking.com/images/refactoring-illustrations/duplicate-code-1.png "Code berisikan duplikat")
 
 > Copas.. Copas.. Copas.. Ctrl+C, Ctrl+V.. Pokoknya copas aja lalu edit dikit-dikit! Bodo amat, yang penting jalan! Tapi kan kamu bisa jadikan code yang duplikat jadi 1 method?
 
@@ -71,7 +71,7 @@ Pada contoh kasus di [Foo.java](../tree/master/src/fowler/dispensables/duplicate
 
 ### Penyelesaian
 
-![Ganti dengan method baru](https://sourcemaking.com/images/refactoring-illustrations/duplicate-code-2.png)
+![Ganti dengan method baru](https://sourcemaking.com/images/refactoring-illustrations/duplicate-code-2.png "Ganti code duplikat dengan method baru")
 
 Terjadi [extract method](https://sourcemaking.com/refactoring/extract-method) di banyak tempat. Selain itu, `for` yang serupa tetapi tidak sama juga diakali dengan cara di-extract namun ditambahi variabel sehingga bisa digunakan di ketiga fungsi tersebut.
 
@@ -85,7 +85,7 @@ Terjadi [extract method](https://sourcemaking.com/refactoring/extract-method) di
 
 ### Penjelasan Smell
 
-![Kelas kok santuy? Mana boleh!](https://refactoring.guru/images/refactoring/content/smells/lazy-class-01.png)
+![Class yang maha pemalas](https://refactoring.guru/images/refactoring/content/smells/lazy-class-01.png "Class yang maha pemalas..? Mana boleh!")
 
 > Lah enak banget ngoding ditinggalin? Cuma buat gambarin lingkaran doang ngapain dibuatkan ini class? Buang aja 💢
 
@@ -102,7 +102,7 @@ Pada contoh di [PriceValidator.java](../tree/master/src/fowler/dispensables/lazy
 
 ### Penyelesaian
 
-![Tendang dan buang dia!](https://refactoring.guru/images/refactoring/content/smells/lazy-class-02.png)
+![Buang class pemalas](https://refactoring.guru/images/refactoring/content/smells/lazy-class-02.png "Buang class pemalas!")
 
 Fungsi `validate` dipindahkan ke class [Price.java](../tree/master/src/fowler/dispensables/lazy_class/after/Price.java) kemudian diberi nama yang lebih sesuai untuk class Price: `isPriceValid`. Setelah dipindahkan, class PriceValidator bisa dihapus.
 
@@ -116,7 +116,7 @@ Fungsi `validate` dipindahkan ke class [Price.java](../tree/master/src/fowler/di
 
 ### Penjelasan Smell
 
-![Class yang hanya berisikan connector ke CD, Database, dll](https://refactoring.guru/images/refactoring/content/smells/data-class-01.png)
+![Class yang hanya berisikan connector ke CD, Database, dll](https://refactoring.guru/images/refactoring/content/smells/data-class-01.png "Class yang hanya berisikan tampungan data saja")
 
 > Class atau data struct sih? Kok class cuma muat data doang? Kebanyakan belajar data struct kau? Kakek aku juga bisa kali ngoding class isinya data doang! 💿💾💢
 
@@ -128,7 +128,7 @@ Pada contoh kasus [FullName.java](../tree/master/src/fowler/dispensables/data_cl
 
 ### Penyelesaian
 
-![Pasang method lah.. biar kepakai ini class](https://refactoring.guru/images/refactoring/content/smells/data-class-02.png)
+![Pasang method pada Data Class](https://refactoring.guru/images/refactoring/content/smells/data-class-02.png "Pasang method lah.. biar kepakai ini class")
 
 Semua field dari FullName [dipindahkan](https://sourcemaking.com/refactoring/move-method) ke [User.java](../tree/master/src/fowler/dispensables/data_class/after/User.java). Kemudian class FullName dihapus.
 
@@ -144,7 +144,7 @@ Atau tambahkan method-method untuk melengkapi Data Class jika memerlukan fungsio
 
 ### Penjelasan Smell
 
-![Code-code yang berguguran karena tidak dipakai](https://refactoring.guru/images/refactoring/content/smells/dead-code-01.png)
+![Code-code yang berguguran karena tidak dipakai](https://refactoring.guru/images/refactoring/content/smells/dead-code-01.png "Code-code yang berguguran karena tidak dipakai")
 
 > **BERITA DUKA**: Inna lillahi wa inna ilaihi raji'un. Telah tersia-siakan code *blah-blah* entah karena tidak dipakai atau dihajar sama code lain. Dead code berdampak mengerikan dan sangat mudah menipu programmer jika tidak teliti lho!
 
@@ -210,7 +210,7 @@ public double calculate(double price, boolean isDiscount){
 
 ### Penyelesaian
 
-![Kuburkan! Buang code yang wafat dari class!](https://refactoring.guru/images/refactoring/content/smells/dead-code-02.png)
+![Buang dead code dari class!](https://refactoring.guru/images/refactoring/content/smells/dead-code-02.png "Kuburkan! Buang code yang wafat dari class!")
 
 Setelah membaca code di bagian `before`, Anda tentunya menyadari bahwa bagian code ini adalah dead code yang tersembunyi.
 
@@ -236,9 +236,9 @@ Bagian ini memang dijalankan, namun variabel `discountPrice` akan selalu ditimpa
 
 ### Penjelasan Smell
 
-![Pengennya class ini saya buat kalo misalnya sewaktu-waktu terpakai bisa berguna lho!](https://refactoring.guru/images/refactoring/content/smells/speculative-generality-01.png)
+![Hierarki yang maha spekulan dan sok ide](https://refactoring.guru/images/refactoring/content/smells/speculative-generality-01.png "Pengennya class ini saya buat kalo misalnya sewaktu-waktu terpakai bisa berguna lho!")
 
-> Pengen banget class ini saya buat kalo misalnya sewaktu-waktu terpakai bisa berguna lho! Lah buat apa kalo tidak terpakai? Kubur lagi? Mending buang tuh imaji dan haluan kau jauh-jauh kalo sekarang masih gak benar! 💢🗑️ 
+> Pengen banget class ini saya buat kalo misalnya sewaktu-waktu terpakai bisa berguna lho! Lah buat apa kalo tidak terpakai? Kubur lagi? Mending buang tuh imaji dan haluan kau jauh-jauh kalo sekarang masih gak benar! 💤💢🗑️
 
 Class, method, field, atau parameter yang sudah disiapkan walaupun belum dipakai. Bahkan sebenarnya tidak ada dalam requirement.
 
@@ -256,7 +256,7 @@ Programmer berspekulasi bahwa IDR dan USD adalah kurs jenis tradisional, nantiny
 
 ### Penyelesaian
 
-![Buang imaji dan haluan! Bukan saatnya buat program buat masa depan kalo sekarang aja masih gak benar!](https://refactoring.guru/images/refactoring/content/smells/speculative-generality-02.png)
+![Buang hierarki kosong dan useless!](https://refactoring.guru/images/refactoring/content/smells/speculative-generality-02.png "Buang imaji dan haluan! Bukan saatnya buat program buat masa depan kalo sekarang aja masih gak benar!")
 
 Dilakukan [Collapse Hierarchy](https://sourcemaking.com/refactoring/collapse-hierarchy). Class `Traditional` dan `Digital` dihapus. class `USD` dan `IDR` menjadi turunan langsung dari class `Currency`.
 

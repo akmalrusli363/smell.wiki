@@ -14,9 +14,9 @@ Semua smell di dalam grup ini berkaitan dengan bagian code yang terlalu gemuk. B
 [before](../tree/master/src/fowler/bloaters/long_method/before) |
 [after](../tree/master/src/fowler/bloaters/long_method/after)
 
-### Penjelasan 
+### Penjelasan
 
-![Long Method bagaikan gulungan struk yang panjang tiada akhir](https://refactoring.guru/images/refactoring/content/smells/long-method-01.png)
+![Gulungan struk yang panjang tiada akhir](https://refactoring.guru/images/refactoring/content/smells/long-method-01.png "Long Method bagaikan gulungan struk yang panjang tiada akhir")
 
 > Long Method bagaikan gulungan struk yang panjang tiada akhir, dikira mau ikut lomba struk terpanjang macam kayak Al*amart apa? Atau mau nantang Edho Zell buat borong semua barang di Indom**et?
 
@@ -34,13 +34,13 @@ Pada contoh [SemesterMenu.java](../tree/master/src/fowler/bloaters/long_method/b
 
 ### Penyelesaian
 
-![Potong method yang berkepanjangan menjadi beberapa method-method baru](https://refactoring.guru/images/refactoring/content/smells/long-method-02.png)
+![Pecahkan method menjadi beberapa bagian](https://refactoring.guru/images/refactoring/content/smells/long-method-02.png "Potong method yang berkepanjangan menjadi beberapa method-method baru")
 
 Dilakukan [Extract Method](https://sourcemaking.com/refactoring/extract-method) pada method `menu`, `create`, dan `delete`.
 
 Lihat hasilnya di package [after](../tree/master/src/fowler/bloaters/long_method/after/SemesterMenu.java).
 
-![Jadilah submethod-submethod yang enak dibaca](https://refactoring.guru/images/refactoring/content/smells/long-method-03.png)
+![Jadilah submethod-submethod yang enak dibaca](https://refactoring.guru/images/refactoring/content/smells/long-method-03.png "Jadilah submethod-submethod yang enak dibaca")
 
 Code di dalam method `menu` diekstrak menjadi `showSemesters()`, `printAndGetMenu()`, dan `showSemester()`.
 
@@ -60,9 +60,9 @@ Refactor pada contoh `SemesterMenu` ini belum selesai. Terdapat smell Large Clas
 
 ### Penjelasan Smell
 
-![Large Class bagaikan robot yang terlalu besar, multitasking, dan dianggap menakutkan](https://refactoring.guru/images/refactoring/content/smells/large-class-01.png)
+![Robot multitasking](https://refactoring.guru/images/refactoring/content/smells/large-class-01.png "Large Class bagaikan robot yang terlalu besar, multitasking, dan mengerikan")
 
-> Bang, lu enggak capek ngerjain semua kerjaan dengan 12 tangan elu? Dikira Squidward bermutasi dengan Spongebob karena Sandy? Kami mau makai aja belepotan gara-gara badan monster elu!
+> Wih ada inovasi robot multitasking nih dengan memadukan belasan tangannya buat berbagai kerjaan. Dikira Squidward bermutasi dengan Spongebob gara-gara Sandy, tapi ternyata malah bikin panik banyak orang? :scream:
 
 Smell ini terjadi ketika ada sebuah class yang memiliki terlalu banyak method dan/atau line of code.
 
@@ -72,7 +72,7 @@ Pada contoh [SemesterMenu.java](../tree/master/src/fowler/bloaters/large_class/b
 
 ### Penyelesaian
 
-![Potong class yang terlalu besar menjadi beberapa class](https://refactoring.guru/images/refactoring/content/smells/large-class-02.png)
+![Pecahkan class besar menjadi beberapa class](https://refactoring.guru/images/refactoring/content/smells/large-class-02.png "Potong class yang terlalu besar menjadi beberapa class")
 
 Dilakukan [Extract Class](https://sourcemaking.com/refactoring/extract-class) pada:
 
@@ -85,7 +85,7 @@ Dilakukan [Move Method](https://sourcemaking.com/refactoring/move-method) pada:
 - fungsi `showSemesters` menjadi `show` di class Semesters.
 - fungsi `isLabelUnique` pindah ke class Semesters.
 
-![Biarkan class-class pecahan menjalankan task sesuai kebutuhan](https://refactoring.guru/images/refactoring/content/smells/large-class-03.png)
+![Biarkan class-class menjalankan task sesuai kebutuhan](https://refactoring.guru/images/refactoring/content/smells/large-class-03.png "Biarkan class-class pecahan menjalankan task sesuai kebutuhan")
 
 Lihat hasilnya di package [after](../tree/master/src/fowler/bloaters/large_class/after/SemesterMenu.java).
 
@@ -99,9 +99,9 @@ Lihat hasilnya di package [after](../tree/master/src/fowler/bloaters/large_class
 
 ### Penjelasan Smell
 
-![Primitive Obsession bagaikan kita masih SD](https://refactoring.guru/images/refactoring/content/smells/primitive-obsession-01.png)
+![Objek-objek geometri](https://refactoring.guru/images/refactoring/content/smells/primitive-obsession-01.png "Primitive Obsession bagaikan kita masih SD")
 
-> Ini tahun 1987 atau 2020? Ngoding aja cuma pakai `int`, `float`, `char`, sama `boolean` doang buat ngoding. Dikira masih belajar ngoding di SMP/SMA apa?
+> Ini tahun 1987 atau 2020? Ngoding aja cuma pakai `int`, `float`, `char`, sama `boolean` doang buat ngoding. Dikira kita masih hidup di zaman yang susah apa?
 
 Smell ini terjadi ketika ada field atau parameter yang memakai tipe data primitif, padahal behavior-nya lebih daripada tipe data yang ia gunakan.
 
@@ -113,11 +113,11 @@ Selain itu, terdapat juga field `type` menggunakan String. Padahal value `type` 
 
 ### Penyelesaian
 
-![Susunlah class yang terdirikan atas object-object/variabel primitive](https://refactoring.guru/images/refactoring/content/smells/primitive-obsession-02.png)
+![Buat class berisikan variabel primitif](https://refactoring.guru/images/refactoring/content/smells/primitive-obsession-02.png "Susunlah class yang terdirikan atas object-object/variabel primitive")
 
 Dilakukan [Extract Class](https://sourcemaking.com/refactoring/extract-class) pada `name`, dibuatkan class baru bernama [FullName](../tree/master/src/fowler/bloaters/primitive_obsession/after/FullName.java). Kemudian [replace data value with object](https://sourcemaking.com/refactoring/replace-data-value-with-object) pada field `name` di class Mahasiswa.
 
-![Object class teratur, class lebih mudah menangani object](https://refactoring.guru/images/refactoring/content/smells/primitive-obsession-03.png)
+![Object class teratur, class lebih mudah menangani object](https://refactoring.guru/images/refactoring/content/smells/primitive-obsession-03.png "Object class teratur, class lebih mudah menangani object")
 
 Untuk integer `dayOfBirth`, `monthOfBirth`, dan `yearOfBirth`, kita ganti menggunakan class `java.util.Date` bawaan dari Java.
 
@@ -133,9 +133,9 @@ Untuk logic Greeter, kita gunakan [replace type code with state/strategy](https:
 
 ### Penjelasan Smell
 
-![Penuh sesak pokoknya](https://refactoring.guru/images/refactoring/content/smells/long-parameter-list-01.png)
+![Penuh sesak pokoknya](https://refactoring.guru/images/refactoring/content/smells/long-parameter-list-01.png "Penuh sesak pokoknya.. Kayak naik kereta deh..")
 
-> Pengen naik angkot berharap kosong malah penuh. Aku pengen skip malah disuruh naik, udah gitu kiri kanan kursi harus muat 6-7 pula (Gran Max muat 5-6)! Belum depan berdua, udah kayak apa ini angkot? Aku nemuin code ginian rasanya suruh masukkin data-data yang lagi-lagi ribetin projectnya lagi. RIBET!! RIBET!!!
+> Pengen naik angkot berharap kosong malah penuh. Aku pengen skip malah disuruh naik, udah gitu duduk kiri kanan mepet-mepetan pula, udah kayak apa ini angkot? Aku nemuin code ginian rasanya suruh masukkin data-data yang lagi-lagi ribetin projectnya lagi. RIBET!! RIBET!!! :anger:
 
 Smell ini terjadi ketika ada method yang memiliki jumlah parameter yang terlalu banyak. Hal ini membuat code menjadi sulit dibaca dan juga menyebabkan *cognitive overload* pada programmer karena ada beban memori harus mengingat-ingat letak parameter. Lebih berbahayanya lagi jika parameter memiliki tipe data yang sama. Bisa saja tidak sengaja tertukar posisinya.
 
@@ -143,7 +143,7 @@ Perhatikan contoh [WalletNotification.java](../tree/master/src/fowler/bloaters/l
 
 ### Penyelesaian
 
-![Gunakan method call atau wakilkan sebagai object](https://refactoring.guru/images/refactoring/content/smells/long-parameter-list-02.png)
+![Gunakan method call atau wakilkan sebagai object](https://refactoring.guru/images/refactoring/content/smells/long-parameter-list-02.png "Gunakan method call atau wakilkan sebagai object")
 
 Dilakukan [Preserve Whole Object](https://sourcemaking.com/refactoring/preserve-whole-object) pada method `balanceNotif` sehingga menjadi `balanceNotif(User user, int amount)`. Karena name, email, dan current balance bisa didapatkan langsung dari object user.
 
@@ -163,7 +163,7 @@ public void balanceNotif(User user, int amount) {
 
 ### Penjelasan Smell
 
-![Data Clump joget dangdut indo remix](https://refactoring.guru/images/refactoring/content/smells/data-clumps-01.png)
+![Data Clump joget dangdut indo remix](https://refactoring.guru/images/refactoring/content/smells/data-clumps-01.png "Data Clump joget dangdut indo remix")
 
 > Data Clump itu bagaikan bucin.. Giliran butuh dibujuk semuanya, kalo enggak ya sudah :sob:
 
@@ -173,7 +173,7 @@ Perhatikan class `Kelas` dan `Semester` di dalam package `before`. Pada kedua cl
 
 ### Penyelesaian
 
-![Fasilitaskan mereka, buat dia nyaman!](https://refactoring.guru/images/refactoring/content/smells/data-clumps-02.png)
+![Fasilitaskan mereka, buat dia nyaman!](https://refactoring.guru/images/refactoring/content/smells/data-clumps-02.png "Fasilitaskan mereka, buat dia nyaman!")
 
 Karena selalu berbarengan, `start` dan `end` dipertimbangkan untuk digabung dalam class `DateRange`. Agar tidak hanya menjadi smell data class, kita dapat melengkapi class `DateRange` dengan behavior tertentu. Contohnya kita tambahkan validasi `start` tidak boleh melebihi `end`.
 

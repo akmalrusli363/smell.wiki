@@ -18,7 +18,7 @@ Martin Fowler:
 
 ### Penjelasan Smell
 
-![Bagai microcontroller, hampir selalu ada pergantian ketika terdapat add, update, atau remove dalam satu tempat.](https://refactoring.guru/images/refactoring/content/smells/divergent-change-01.png)
+![Bagai microcontroller, hampir selalu ada pergantian ketika terdapat add, update, atau remove dalam satu tempat](https://refactoring.guru/images/refactoring/content/smells/divergent-change-01.png "Bagai microcontroller, hampir selalu ada pergantian ketika terdapat add, update, atau remove dalam satu tempat")
 
 > Ada sebuah perusahaan menciptakan **mesin printer** yang bisa scan dokumen. Pada suatu kasus, fungsi scanner ini ingin mereka tambahkan kemampuan agar bisa scan layar HP. Mau tak mau harus ganti komponen printer yaitu *ticker* (pengatur kecepatan scan dan print). Setelah *ticker* diganti ternyata komponen tersebut memperlambat proses print dan harus diganti lagi komponen tersebut dan pita printer. Setelah kedua komponen berganti, tiba-tiba mereka ingin fungsi scanner tersebut difungsikan sebagai mesin fotokopi langsung. Mereka harus memodifikasikan board dengan menambahkan paralelitas scanner dan printer. Namun semua itu telah membuang-buang waktu hingga 3 minggu hanya karena penambahan 2 fitur baru lho!
 
@@ -32,7 +32,7 @@ Perhatikan class [Rectangle](../tree/master/src/fowler/change_preventers/diverge
 
 ### Penyelesaian
 
-![Pecahkan class tersebut menjadi beberapa bagian.](https://refactoring.guru/images/refactoring/content/smells/divergent-change-02.png)
+![Pecahkan class tersebut menjadi beberapa bagian](https://refactoring.guru/images/refactoring/content/smells/divergent-change-02.png "Pecahkan class tersebut menjadi beberapa bagian")
 
 Kita pindahkan method `print` di class `Rectangle` ke class yang baru. Karena di `print` juga terdapat smell primitive obsession, sekalian kita buatkan struktur baru menggunakan strategy design pattern. Perhatikan hasil refactor-nya di package `after`.
 
@@ -46,7 +46,7 @@ Kita pindahkan method `print` di class `Rectangle` ke class yang baru. Karena di
 
 ### Penjelasan Smell
 
-![Sekali berubah, semua feature harus kalian ganti ya!](https://refactoring.guru/images/refactoring/content/smells/shotgun-surgery-01.png)
+![Sekali berubah, semua feature harus kalian ganti ya!](https://refactoring.guru/images/refactoring/content/smells/shotgun-surgery-01.png "Sekali berubah, semua feature harus kalian ganti ya!")
 
 > Pada suatu hari, terdapat mobil fortuner yang ingin diganti mesin diesel menjadi diesel V8! Ngomongnya gampang.. Saya turunkan mesin kamu.. Saya muatkan mesin diesel V8 dan ternyata mesin diesel tersebut kebesaran! Mau tak mau saya potong frame mobil kamu dan saya harus bongkar dashboard kamu hanya agar mesin tersebut muat ke dalam mobil. Setelah ganti mesin, datang lagi masalah kalo mesin tersebut memerlukan radiator khusus.. ganti lagi radiatornya.. eh enggak dingin AC-nya.. ganti bagian lain dan lainnya lagi. Pokoknya ribet!! 💢
 
@@ -62,11 +62,11 @@ Contoh masalah lainnya: bila cara validasi price diganti, kita juga perlu melaku
 
 ### Penyelesaian
 
-![Pecahkan komponen yang menimbulkan masalah beruntun](https://refactoring.guru/images/refactoring/content/smells/shotgun-surgery-02.png)
+![Pecahkan komponen yang menimbulkan masalah beruntun](https://refactoring.guru/images/refactoring/content/smells/shotgun-surgery-02.png "Pecahkan komponen yang menimbulkan masalah beruntun")
 
 Kita ubah access modifier price menjadi private. Code validasi price dipindahkan ke `setPrice`. Lalu fungsi setter ditambahkan logging.
 
-![Alhamdulillah.. saya pusatkan konflik ke satu komponen saja sudah cukup!](https://refactoring.guru/images/refactoring/content/smells/shotgun-surgery-03.png)
+![Alhamdulillah.. sudah saya amankan konflik ini!](https://refactoring.guru/images/refactoring/content/smells/shotgun-surgery-03.png "Alhamdulillah.. sudah saya amankan konflik ini!")
 
 Sekarang, update value price sudah terpusat di dalam fungsi `setPrice`, sehingga bila suatu saat nanti ada perubahan mengenai update value price, kita cukup mengubah 1x saja di satu tempat.
 
@@ -80,15 +80,15 @@ Sekarang, update value price sudah terpusat di dalam fungsi `setPrice`, sehingga
 
 ### Penjelasan Smell
 
-![Hierarki maha bucin memang selalu ikut-ikutan terhadap segala hal yang ia senangi](https://refactoring.guru/images/refactoring/content/smells/parallel-inheritance-hierarchies-01.png)
+![Hierarki maha bucin memang selalu ikut-ikutan terhadap segala hal yang ia senangi](https://refactoring.guru/images/refactoring/content/smells/parallel-inheritance-hierarchies-01.png "Hierarki maha bucin memang selalu ikut-ikutan terhadap segala hal yang ia senangi")
 
-> Anggap ada bodi laptop dan layar tablet. Disaat ada komponen memory di body laptop, layar tablet musti ada memory. Disaat bodi laptop memiliki keyboard, layar tablet juga harus ada keyboard virtual. Dan disaat laptop itu ada komponen baru, layar tablet tersebut musti punya komponen itu juga. Hierarki maha bucin memang selalu ikut-ikutan terhadap segala hal yang ia senangi! 💞💢 
+> Anggap ada bodi laptop dan layar tablet. Disaat ada komponen memory di body laptop, layar tablet musti ada memory. Disaat bodi laptop memiliki keyboard, layar tablet juga harus ada keyboard virtual. Dan disaat laptop itu ada komponen baru, layar tablet tersebut musti punya komponen itu juga. Hierarki maha bucin memang selalu ikut-ikutan terhadap segala hal yang ia senangi! 💫💢
 
 Smell ini terjadi ketika ada hirarki inheritance yang selalu ditambahkan bersama-sama.
 
 Bayangkan ada dua atau lebih hirarki parent-children class. Lalu kita perlu menambahkan (extends) satu class baru di salah satu hirarki, hirarki lain ikut-ikutan juga butuh untuk extends class mengikuti hirarki ini. Contoh: Abstract class A di-extends menjadi A1 dan A2. Lalu ada abstract class B di-extends menjadi B1 dan B2. Ketika A di-extends menjadi A3, B juga ikut-ikutan butuh B3.
 
-Untuk menghadapi smell ini, kita perlu mempertimbangkan apakah cocok bila hirarki-hirarki ini digabung saja menjadi satu. 
+Untuk menghadapi smell ini, kita perlu mempertimbangkan apakah cocok bila hirarki-hirarki ini digabung saja menjadi satu.
 
 Smell tidak perlu ditangani bila memang hirarki paralel ini disengaja untuk keperluan pemisahan konteks/tanggungjawab. Atau ketika digabung code malah menjadi lebih jorok.
 
@@ -96,7 +96,7 @@ Perhatikan code di package `before`. Hirarki `Shape2D` selalu berkembang berbare
 
 ### Penyelesaian
 
-![Gabungkan hierarki bucin ke hierarki pasangannya dengan inheritence dan generalisasi](https://refactoring.guru/images/refactoring/content/smells/parallel-inheritance-hierarchies-02.png)
+![Gabungkan hierarki bucin ke hierarki pasangannya dengan inheritence dan generalisasi](https://refactoring.guru/images/refactoring/content/smells/parallel-inheritance-hierarchies-02.png "Gabungkan hierarki bucin ke hierarki pasangannya dengan inheritence dan generalisasi")
 
 Kita pindahkan logika perhitungan area agar digabung saja ke dalam `Shape2D`.
 
