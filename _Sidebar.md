@@ -1,3 +1,4 @@
+## Daftar Isi
 - [Home](home)
 - [Martin Fowler Code Smells](Martin-Fowler-Code-Smells) ([repo](https://github.com/mrp130/smell/tree/master/src/fowler/))
   - [Bloaters](bloaters)
