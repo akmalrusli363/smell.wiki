@@ -9,7 +9,7 @@ Semua test case dalam repository ini menggunakan JUnit 5.
 ### Penjelasan Smell
 
 - [Abstraction](Abstraction)
-- Encapsulation
+- [Encapsulation](Encapsulation)
 - Modularization
 - Hirerarchy
 
