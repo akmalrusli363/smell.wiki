@@ -23,6 +23,7 @@ Menurut Girish Suryanarayana dkk, terdapat 2 prinsip encapsulation yaitu:
 - **Hide variations** - Class tidak perlu mengetahui variasi-variasi yang dimiliki pada hierarki sehingga ia cukup mengetahui implementasi abstraknya saja.
 
 Berdasarkan pada pengamatan abstraction smell, terdapat pelanggaran prinsip encapsulation antara lain:
+
 | Encapsulation smell | Pelanggaran prinsip encapsulation | Penyebab | Martin Fowler smells |
 | --- | --- | --- | --- |
 | Deficient Encapsulation | Hide implementation details | Adanya akses terhadap member abstraksi, terutama jika access modifier `public` | Inappropriate Intimacy |
@@ -36,7 +37,7 @@ Berdasarkan pada pengamatan abstraction smell, terdapat pelanggaran prinsip enca
 [Link Video](https://www.youtube.com/watch?v=r-wphP9hQ8E&list=PLG_Cu5FmqSk2KHT6lXngRvcOmOzuk4_ju&index=2) |
 [Materi](../tree/master/src/girish/encapsulation/deficient)
 
-> PT Abun memiliki akun GitAsik untuk menampung project-project dari perusahaannya secara **private, public, dan semi-public**. Namun pada suatu hari, GitAsik menerima kasus bahwa repository semi-open milik PT Abun ternyata dapat diakses oleh **karyawan kompetitor PT Abun** itu sendiri padahal repository semi-public **hanya boleh diakses oleh perusahaan partner PT Abun**. Ternyata sialnya, karyawan GitAsik lupa mengubah access modifier sehingga menyebabkan kebocoran akses oleh kompetitor bahkan orang-orang awam sekalipun. Sungguh sangat kurang teliti karyawan GitAsik ini 😧
+> PT Abun memiliki akun GitAsik untuk menampung project-project dari perusahaannya secara **private, public, dan semi-public**. Namun pada suatu hari, GitAsik menerima kasus bahwa repository semi-open milik PT Abun ternyata dapat diakses oleh **karyawan kompetitor PT Abun** itu sendiri padahal repository semi-public **hanya boleh diakses oleh perusahaan partner PT Abun**. Ternyata sialnya, karyawan GitAsik lupa mengubah access modifier sehingga menyebabkan kebocoran akses oleh kompetitor bahkan orang-orang awam sekalipun. Sungguh sangat kurang teliti karyawan GitAsik ini :anguished:
 
 Di bahasa pemrograman Java, terdapat 4 level access modifier yang tentunya berperan sangat penting dalam membatasi akses data yaitu:
 
@@ -334,6 +335,8 @@ Dengan pemakaian Strategy Pattern, user dapat menentukan sendiri algoritma yang 
 
 [Link Video](https://www.youtube.com/watch?v=qQC5cXVuX9Y&list=PLG_Cu5FmqSk2KHT6lXngRvcOmOzuk4_ju&index=5) |
 [Materi](../tree/master/src/girish/encapsulation/unexploited)
+
+> Tampaknya ini smell udah familiar dengan Martin Fowler - Switch Statments... Intinya jangan pakai if-else atau switch untuk seleksi Object aja..! Selesai :grinning:
 
 Smell ini terjadi karena adanya pemakaian `switch` ataupun `if-else` statement untuk melakukan validasi tipe object. Smell ini hampir sama dengan smell [Switch statements](Object-Orientation-Abusers#switch-statements).
 
