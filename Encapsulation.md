@@ -70,7 +70,7 @@ inclusive. To specify centering, the alignment should be 0.5. */
 public float alignment;
 ```
 
-Selain kasus `java.awt.Point`, terdapat juga class [SizeRequirements](../tree/master/src/girish/encapsulation/deficient/before/SizeRequirement.java) dari package `java.swing.text` dimana pada variabel `alignment` dapat diakses dan diset nilainya langsung kepada variabel tersebut tanpa harus melalui validasi. Hal ini tentunya menimbulkan dampak fatal jika pada developer dengan \*sengaja\* menginput nilai sembarang.
+Selain kasus `java.awt.Point`, terdapat juga class [SizeRequirements](../tree/master/src/girish/encapsulation/deficient/before/SizeRequirement.java) dari package `java.swing.text` dimana pada variabel `alignment` dapat diakses dan diset nilainya langsung kepada variabel tersebut tanpa harus melalui validasi. Hal ini tentunya menimbulkan dampak fatal jika ada developer dengan \*sengaja\* menginput nilai sembarang.
 
 #### Penyelesaian
 
@@ -102,17 +102,17 @@ Hasilnya dalam package [after](../tree/master/src/girish/encapsulation/deficient
 ```java
 public class Foo {
   // aslinya private method, diubah jadi public untuk testing
-	private int bar() {
-		return 2;
-	}
+  private int bar() {
+    return 2;
+  }
 }
 
 class FooTest {
-	@Test
-	void test() {
-		Foo f = new Foo();
-		assertEquals(2, f.bar());
-	}
+  @Test
+  void test() {
+    Foo f = new Foo();
+    assertEquals(2, f.bar());
+  }
 }
 ```
 
@@ -169,8 +169,8 @@ Di package before, terdapat class [TodoList](../smell/blob/master/src/girish/enc
 
 ```java
 public Vector<ToDo> getList() {
-	//shallow copy
-	return list;
+  //shallow copy
+  return list;
 }
 ```
 
@@ -183,16 +183,16 @@ Dikarenakan method tersebut meminta Vector salinan dari `list`, maka salah satu 
 ```java
 public Vector<ToDo> getList() {
   //deep copy
-	Vector<ToDo> result = new Vector<>();
+  Vector<ToDo> result = new Vector<>();
 
   for (ToDo toDo : list) {
     try {
-			result.add((ToDo) toDo.clone());
-		} catch (CloneNotSupportedException e) {
-			e.printStackTrace();
-		}
-	}
-	return result;
+      result.add((ToDo) toDo.clone());
+    } catch (CloneNotSupportedException e) {
+      e.printStackTrace();
+    }
+  }
+  return result;
 }
 ```
 
@@ -218,7 +218,33 @@ Jika algoritma tersebut perlu diganti implementasi dari `bubbleSort()` menjadi `
 
 ### When to Ignore
 
-Adalah bila kasus tersebut dilakukan pada low-level hardware programming yang mengutamakan integritas data dan object. (Rujukan: 4.2.7 - Practical considerations (hal 78))
+Adalah bila kasus tersebut terjadi pada *low-level class* yang berisikan implementasi yang sangat detail dan tidak bakal dipakai sama client class di tempat lain karena class tersebut berperan untuk membantu class yang hierarkinya lebih tinggi dan dipakai oleh Client (higher hierarchical class means usable API implementation). Salah satu contoh kasus *low-level class* adalah class [AStar.java](../smell/blob/master/src/fowler/oo_abusers/temporary_field/after/AStar.java)
+
+```java
+public class AStar {
+  private int f;
+  private int g;
+  private int h;
+
+  Vector<Location> shortestPath(Location current, Location destination){
+    Vector<Location> paths = new Vector<>();
+
+    //...
+    //complex A* algorithm code. using f, g, h variable
+    //...
+
+    return paths;
+  }
+}
+```
+
+Pada contoh class `AStar.java`, secara struktural class tersebut memiliki variabel `f`, `g`, dan `h` dimana class tersebut juga berisikan detail rumus A* dimana rumus tersebut hanya dipakai untuk membantu class `BojekDriver.java` dan tidak digunakan pada client class sehingga smell tersebut dapat diabaikan/ignore.
+
+Girish dalam bukunya juga memberikan catatan pada developer untuk mengabaikan smell-smell yang terjadi pada low-level class yang berperan sebagai helper untuk class dengan hierarkinya lebih tinggi:
+
+> In such cases, when public interface is designed purposefully in this way, clients should be warned that the improper use of those public methods might result in violating the integrity of the object
+
+(Rujukan: 4.2.7 - Practical considerations (hal 78))
 
 
 ## Missing Encapsulation
