@@ -36,6 +36,8 @@ Berdasarkan pada pengamatan abstraction smell, terdapat pelanggaran prinsip enca
 [Link Video](https://www.youtube.com/watch?v=r-wphP9hQ8E&list=PLG_Cu5FmqSk2KHT6lXngRvcOmOzuk4_ju&index=2) |
 [Materi](../tree/master/src/girish/encapsulation/deficient)
 
+> PT Abun memiliki akun GitAsik untuk menampung project-project dari perusahaannya secara **private, public, dan semi-public**. Namun pada suatu hari, GitAsik menerima kasus bahwa repository semi-open milik PT Abun ternyata dapat diakses oleh **karyawan kompetitor PT Abun** itu sendiri padahal repository semi-public **hanya boleh diakses oleh perusahaan partner PT Abun**. Ternyata sialnya, karyawan GitAsik lupa mengubah access modifier sehingga menyebabkan kebocoran akses oleh kompetitor bahkan orang-orang awam sekalipun. Sungguh sangat kurang teliti karyawan GitAsik ini 😧
+
 Di bahasa pemrograman Java, terdapat 4 level access modifier yang tentunya berperan sangat penting dalam membatasi akses data yaitu:
 
 - **`private`** untuk akses dalam class saja, biasanya untuk perihal detail dan implementasi class/method.
@@ -151,6 +153,10 @@ Solusi tersebut merupakan salah satu cara agar private class tersebut dapat di-t
 [Link Video](https://www.youtube.com/watch?v=FXLKSYTwk_0&list=PLG_Cu5FmqSk2KHT6lXngRvcOmOzuk4_ju&index=3) |
 [Materi](../tree/master/src/girish/encapsulation/leaky)
 
+> Ada satu kejadian yang membuat smartphone OWO terbullykan seantero jagad raya. Bayangin udah capek-capeknya menciptakan kamera seciamik mungkin malah ditertawakan oleh lawan kompetitornya karena tidak sengaja menuliskan nama brand lensa kebanggaan kompetitornya, Leiwa pada iklan smartphonenya karena mungkin desainer iklan hape OWO sedang kelelahan... :sweat:
+>
+> Lah bayangin, seharusnya smartphone OWO mencantumkan teknologi "AI-Ciamik Camera" tanpa harus menuliskan nama brand lensa kamera malah kebablasan dihajar sampai nama brand lensa "Leiwa" ikutan tercantum di iklan padahal Direktur Marketing tidak pernah menyuruh untuk mencantumkan nama brand lensa yang dimiliki kompetitornya meski mereka berdua bekerjasama demi keperluan hardware kamera smartphone OWO itu sendiri.
+
 Smell ini terjadi jika pada suatu abstraction membocorkan detail melalui suatu method/interface. Smell ini berbeda dengan Deficient Encapsulation dimana kebocoran abstraction tersebut terjadi pada method yang sudah benar dalam access modifier. Selain itu, penamaan public method/implementation yang mengumbar-umbarkan detail implementation juga menimbulkan smell ini (Misal dalam class `List` terdapat public method bernama `bubbleSort()` yang seharusnya dapat diganti nama dengan `sort()` sehingga dapat diubah implementasi dari proses sorting tersebut).
 
 ### Penyebab smell
@@ -165,7 +171,7 @@ Smell ini terjadi jika pada suatu abstraction membocorkan detail melalui suatu m
 
 ![Member class TodoList](img/girish/encapsulation/leaky-1.png "Member class TodoList")
 
-Di package before, terdapat class [TodoList](../smell/blob/master/src/girish/encapsulation/leaky/before/ToDoList.java) dimana terdapat method `getList()` yang seharusnya return Vector salinan dari `list`.
+Di package before, terdapat class [TodoList](../blob/master/src/girish/encapsulation/leaky/before/ToDoList.java) dimana terdapat method `getList()` yang seharusnya return Vector salinan dari `list`.
 
 ```java
 public Vector<ToDo> getList() {
@@ -174,7 +180,7 @@ public Vector<ToDo> getList() {
 }
 ```
 
-Namun tanpa disadari, dikarenakan Java merupakan bahasa pemrograman yang dibekali dengan automatic pointer, variabel yang direturn merupakan referensi dari `list` pada class tersebut. Dikarenakan variabel hasil return method tersebut merupakan referensi terhadap `list` atau istilah kerennya adalah *shallow copy*, maka ketika variabel hasil shallow copy tersebut mengalami perubahan, maka referensi terkait juga ikutan berubah sehingga dapat menimbulkan masalah secara sistematis terhadap `list` tersebut.
+Namun tanpa disadari, dikarenakan Java merupakan bahasa pemrograman yang dibekali dengan [variable referencing](https://www.geeksforgeeks.org/is-there-any-concept-of-pointers-in-java/), variabel yang direturn merupakan referensi dari `list` pada class tersebut. Dikarenakan variabel hasil return method tersebut merupakan referensi terhadap `list` atau istilah kerennya adalah *shallow copy*, maka ketika variabel hasil shallow copy tersebut mengalami perubahan, maka referensi terkait juga ikutan berubah sehingga dapat menimbulkan masalah secara sistematis terhadap `list` tersebut.
 
 #### Penyelesaian
 
@@ -196,7 +202,31 @@ public Vector<ToDo> getList() {
 }
 ```
 
-Sehingga ketika method dalam [TodoList (after)](../smell/blob/master/src/girish/encapsulation/leaky/after/ToDoList.java) tersebut di-invoke, maka setiap isi dari todo list akan diclone ke Vector baru sehingga diperoleh Vector hasil clone dimana setiap modifikasi yang dilakukan pada list tersebut tidak berpengaruh pada list asli dari class tersebut.
+Sehingga ketika method dalam [TodoList (after)](../blob/master/src/girish/encapsulation/leaky/after/ToDoList.java) tersebut di-invoke, maka setiap isi dari todo list akan diclone ke Vector baru sehingga diperoleh Vector hasil clone dimana setiap modifikasi yang dilakukan pada list tersebut tidak berpengaruh pada list asli dari class tersebut.
+
+#### Catatan
+
+Pada beberapa bahasa pemrograman (termasuk Java), kasus **shallow copy** juga terjadi pada Object dimana ketika suatu variabel yang diassign dari Object mengalami perubahan nilai (baik dari referensi asli maupun variabel pengikutnya), maka variabel-variabel yang mengikuti referensi asli dari Object tersebut mengalami perubahan nilai.
+
+```java
+Rectangle r1 = new Rectangle(20);
+Rectangle r2 = r1; //shallow copy (return as reference of r1)
+r2.setLength(40);
+System.out.println("Rectangle 1 length: " + r1.getLength());
+System.out.println("Rectangle 2 length: " + r2.getLength());
+```
+
+Sebagai solusinya, pergunakan **deep copy** pada setiap `Vektor`/`ArrayList`/`Collections` beserta membernya untuk dibuatkan copy dari variabel tersebut beserta isinya secara utuh dengan method `clone()` sehingga ketika variabel pengikutnya (returner) ataupun variabel asli mengalami perubahan value, maka variabel lain yang mengikutinya tidak mengalami perubahan.
+
+```java
+Rectangle r1 = new Rectangle(20);
+Rectangle r2 = r1.clone(); //deep copy (return as value of r1!)
+r2.setLength(40);
+System.out.println("Rectangle 1 length: " + r1.getLength());
+System.out.println("Rectangle 2 length: " + r2.getLength());
+```
+
+Maka dengan penggunaan `clone()` setidaknya dapat menyelesaikan kasus *shallow copy* pada Object sehingga tidak mempengaruhi Object secara struktural.
 
 ### Contoh 2: Penamaan method yang mengumbarkan detail implementasi
 
@@ -218,7 +248,7 @@ Jika algoritma tersebut perlu diganti implementasi dari `bubbleSort()` menjadi `
 
 ### When to Ignore
 
-Adalah bila kasus tersebut terjadi pada *low-level class* yang berisikan implementasi yang sangat detail dan tidak bakal dipakai sama client class di tempat lain karena class tersebut berperan untuk membantu class yang hierarkinya lebih tinggi dan dipakai oleh Client (higher hierarchical class means usable API implementation). Salah satu contoh kasus *low-level class* adalah class [AStar.java](../smell/blob/master/src/fowler/oo_abusers/temporary_field/after/AStar.java)
+Adalah bila kasus tersebut terjadi pada *low-level class* yang berisikan implementasi yang sangat detail dan tidak bakal dipakai sama client class di tempat lain karena class tersebut berperan untuk membantu class yang hierarkinya lebih tinggi dan dipakai oleh Client (higher hierarchical class means usable API implementation). Salah satu contoh kasus *low-level class* adalah class [AStar.java](../blob/master/src/fowler/oo_abusers/temporary_field/after/AStar.java)
 
 ```java
 public class AStar {
@@ -252,6 +282,10 @@ Girish dalam bukunya juga memberikan catatan pada developer untuk mengabaikan sm
 [Link Video](https://www.youtube.com/watch?v=tHKGrugra70&list=PLG_Cu5FmqSk2KHT6lXngRvcOmOzuk4_ju&index=4) |
 [Materi](../tree/master/src/girish/encapsulation/missing)
 
+> Game PC biasanya dikontrol dengan keyboard dan mouse. Namun pada beberapa kasus, jika terdapat joystik yang ingin difungsikan sebagai controller Game PC, diperlukan injeksi class/hierarki agar dapat dimainkan oleh joystik. Bayangkan apa yang terjadi bila elemen-elemen dalam game tersebut dikontrol secara *hard-code* dengan tombol keyboard/mouse? Apakah hal tersebut hanya membuat waktu yang berkepanjangan untuk menambahkan line-of-codes untuk menambahkan elemen-elemen agar compatible dengan joystik?
+>
+> Enggak mau kan :tired_face:.. Bisa meninggal developernya tuh :((
+
 Smell ini terjadi bila variabel tersebut tidak terenkapsulasi dalam abstraksi/hierarki. Perlu diwaspadai jika smell ini juga dapat menimbulkan ledakan class jika smell ini terjadi pada hierarki yang bercabang-cabang ataupun hierarki 'bucin' dikarenakan adanya penambahan variasi baru dalam hierarki. Smell ini juga disamaratakan dengan Divergent Changes pada class dan Parallel Inheritence pada hierarki.
 
 ### Penyebab
@@ -267,7 +301,7 @@ Smell ini terjadi bila variabel tersebut tidak terenkapsulasi dalam abstraksi/hi
 
 ![Struktur class Encryption yang membludak](img/girish/encapsulation/missing-1.png "Struktur class Encryption yang membludak")
 
-Misal dalam package before, class [Encryption](../smell/blob/master/src/girish/encapsulation/missing/before/Encryption.java) berisikan implementasi dan variasi yang dimuatkan bersamaan dalam satu abstraksi. Hal ini tentunya tidak baik jika terjadi perubahan atau penambahan variasi baru dalam class tersebut sehingga menimbulkan [Divergent Changes](Change-Preventers#Divergent-Changes).
+Misal dalam package before, class [Encryption](../blob/master/src/girish/encapsulation/missing/before/Encryption.java) berisikan implementasi dan variasi yang dimuatkan bersamaan dalam satu abstraksi. Hal ini tentunya tidak baik jika terjadi perubahan atau penambahan variasi baru dalam class tersebut sehingga menimbulkan [Divergent Changes](Change-Preventers#Divergent-Changes).
 
 #### Penyelesaian
 
