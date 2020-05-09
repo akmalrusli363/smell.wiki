@@ -335,6 +335,8 @@ Dengan pemakaian Strategy Pattern, user dapat menentukan sendiri algoritma yang 
 [Link Video](https://www.youtube.com/watch?v=qQC5cXVuX9Y&list=PLG_Cu5FmqSk2KHT6lXngRvcOmOzuk4_ju&index=5) |
 [Materi](../tree/master/src/girish/encapsulation/unexploited)
 
+> Tampaknya ini smell udah familiar dengan Martin Fowler - Switch Statments... Intinya jangan pakai if-else atau switch untuk seleksi Object aja..! Selesai :grinning:
+
 Smell ini terjadi karena adanya pemakaian `switch` ataupun `if-else` statement untuk melakukan validasi tipe object. Smell ini hampir sama dengan smell [Switch statements](Object-Orientation-Abusers#switch-statements).
 
 Tidak semua `switch` atau `if-else` itu berbahaya. Perlu dipertimbangkan apakah akan terjadi violasi terhadap OCP ([Open Closed Principle](https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle)).
