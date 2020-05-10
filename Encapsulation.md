@@ -1,17 +1,17 @@
 ![Girish encapsulation smell](img/girish/encapsulation.png "Girish encapsulation smell")
 
-Semua smell di dalam grup ini berkaitan dengan kesalahan dalam mendesain abstraksi.
+Semua smell di dalam grup ini berkaitan dengan kesalahan dalam merancang enkapsulasi dalam interface/abstraksi.
 
-- [Deficient Encapsulation](#deficient)
-- [Leaky Encapsulation](#leaky)
-- [Missing Encapsulation](#missing)
-- [Unexploited Encapsulation](#unexploited)
+- [Deficient Encapsulation](#deficient-encapsulation)
+- [Leaky Encapsulation](#leaky-encapsulation)
+- [Missing Encapsulation](#missing-encapsulation)
+- [Unexploited Encapsulation](#unexploited-encapsulation)
 
 ### Filosofi
 
 Sebuah mobil mempunyai setir, pedal gas, dan pedal rem. Pedal rem berfungsi untuk melakukan pengereman mobil. Pengereman mobil sendiri mempunyai beberapa jenis, salah satunya adalah pengereman Anti-locking Braking System (ABS). Terkait terhadap kasus tersebut kita sebagai driver tentunya tidak perlu mengetahui detail mengenai sistem pengereman, karena kita cukup mengetahui pengereman tersebut melalui pedal rem kita sehingga detail sistem pengereman seperti ABS tidak diketahui secara langsung oleh kita.
 
-### Prinsip encapsulation
+### Prinsip Encapsulation
 
 [Link Video](https://www.youtube.com/watch?v=WqXM5lHEwGY&list=PLG_Cu5FmqSk2KHT6lXngRvcOmOzuk4_ju&index=1)
 
@@ -23,6 +23,7 @@ Menurut Girish Suryanarayana dkk, terdapat 2 prinsip encapsulation yaitu:
 - **Hide variations** - Class tidak perlu mengetahui variasi-variasi yang dimiliki pada hierarki sehingga ia cukup mengetahui implementasi abstraknya saja.
 
 Berdasarkan pada pengamatan abstraction smell, terdapat pelanggaran prinsip encapsulation antara lain:
+
 | Encapsulation smell | Pelanggaran prinsip encapsulation | Penyebab | Martin Fowler smells |
 | --- | --- | --- | --- |
 | Deficient Encapsulation | Hide implementation details | Adanya akses terhadap member abstraksi, terutama jika access modifier `public` | Inappropriate Intimacy |
