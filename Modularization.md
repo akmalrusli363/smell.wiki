@@ -5,7 +5,7 @@ Semua smell di dalam grup ini berkaitan dengan kesalahan dalam merancang modul-m
 - [Broken Modularization](#broken-modularization)
 - [Insufficient Modularization](#insufficient-modularization)
 - [Cyclically-dependent Modularization](#cyclically-dependent-modularization)
-- [Hub-like Modularization](#hub-modularization) | [Link Video](https://www.youtube.com/watch?v=ImUM8T-1fy4&list=PLG_Cu5FmqSk2KHT6lXngRvcOmOzuk4_ju)
+- [Hub-like Modularization](#hub-like-modularization) | [Link Video](https://www.youtube.com/watch?v=ImUM8T-1fy4&list=PLG_Cu5FmqSk2KHT6lXngRvcOmOzuk4_ju)
 
 ### Filosofi
 
@@ -164,7 +164,7 @@ Meski secara hirerarki cukup sulit dalam memberantas adanya smell pada tingkat t
 
 ![Struktur class Order dan TaxCalculator](img/girish/modularization/cyclic-3.png "Cyclic dependency antara class Order dan TaxCalculator")
 
-Pada kasus class `Order`, `TaxCalculator`, dan `Item`, terdapat perputaran dependensi antar class. Member field class `Order` terdiri dari (composed of) beberapa `Item`, namun pada class `Order`, terdapat method `getAmount()` dimana dalam isi methodnya melakukan return `taxCal.computeAmount()`. Pada method `computeAmount()`, class tersebut mengambil semua item dalam class `Order` dan menghitung jumlah pajak dari transaksi order dengan memanggil method `calculateTax()` untuk kemudian ditotalkan dengan transaksi order tersebut dan di-return.
+Pada kasus class [Order.java](../tree/master/src/girish/modularization/cyclic/before/Order.java), [TaxCalculator.java](../tree/master/src/girish/modularization/cyclic/before/TaxCalculator.java), dan [Item.java](../tree/master/src/girish/modularization/cyclic/before/Item.java), terdapat perputaran dependensi antar class. Member field class `Order` terdiri dari (composed of) beberapa `Item`, namun pada class `Order`, terdapat method `getAmount()` dimana dalam isi methodnya melakukan return `taxCal.computeAmount()`. Pada method `computeAmount()`, class tersebut mengambil semua item dalam class `Order` dan menghitung jumlah pajak dari transaksi order dengan memanggil method `calculateTax()` untuk kemudian ditotalkan dengan transaksi order tersebut dan di-return.
 
 ```java
 // class Item
@@ -205,5 +205,106 @@ private double calculateTax(double amount) {
 
 Secara tidak langsung, pemanggilan method `getAmount()` dari class `Order` secara tidak langsung menyebabkan adanya cyclic dependency yang menyebabkan ketergantungan yang berputar-putar.
 
+### Penyelesaian
+
+Untuk mencegah terjadinya cyclic depedency,
+
+
+## Hub-like Dependencies
+
+Smell ini terjadi ketika sebuah abstraksi mempunyai banyak dependensi masukan (fan-in) dan/atau abstraksi tersebut bergantung banyak pada abstraksi lain (fan-out). Smell ini sering kali memiliki kombinasi dengan smell lain seperti Large Class/Insufficient Modularization, Divergent Changes, dan Broken Modularization. Smell ini tentunya melanggar Single Responsibility Principle (SRP) karena banyaknya tanggungjawab yang dibebani olehnya.
+
+### Penyebab
+
+- **Improper responsibility assignment (to hub class)**: Dikarenakan abstraksi tersebut banyaknya tanggungjawab dan kadangkala harus berkomunikasi dengan class lain.
+- **“Dump-all” utility classes**: Developer membuat sebuah class *Helper* agar class lain dapat memanfaatkan utility yang diperlukan dari *Helper* class tersebut.
+
+### Contoh
+
+#### Kasus class `java.awt.Font` dan `java.util.Component`
+
+Pada buku ini, disebutkan bahwa Girish menyinggung 2 class besar yang mempunyai smell ini, yaitu class `java.awt.Font` dan `java.util.Component`.
+
+Pada kasus smell class `java.awt.Font`, class ini merupakan class yang merepresentasikan font dan fungsionalitas untuk render text sebagai kumpulan abjad/karakter pada object `Graphic` dan `Component`. Smell ini terjadi karena terhitung ada 19 incoming dependencies (fan-in) dan 34 outgoing dependencies (fan-out). Tentunya jumlah dependensi dalam class ini terbilang cukup banyak karena adanya text drawing dalam komponen-komponen di Java.
+
+Pada kasus smell class `java.util.Component`, class ini berisikan konsep object grafis yang dapat ditampilkan pada layar, baik sebagai button, panel, dan scroll bar. Secara definitif, class ini merupakan fondasi penting dalam pengembangan user interface dalam bahasa pemrograman Java. Smell ini terjadi karena terhitung ada 498 incoming dependencies (fan-in termasuk `java.awt.Font`) dan 71 outgoing dependencies (fan-out).
+
+Kedua class besar ini juga belum dihitung jumlah dependensi secara implisit (method implementasi dalam class), dan tentunya memperbludak class management karena banyaknya dependensi yang harus diurus oleh class tersebut.
+
+#### Kasus utility class
+
+Diketahui sebuah class bernama [Utility.java](../tree/master/src/girish/modularization/hub/before/Utility.java) dimana pada class tersebut berisikan berbagai macam jenis utility yang dapat dipergunakan oleh class lain.
+
+```java
+public class Utilities {
+  public static boolean validateEmail(String email) { ... }
+  public static boolean validatePhoneNumber(String phoneNumber) { ... }
+
+  //... other validation methods
+
+  public static String toTitleCase(String s) { ... }
+
+  //... other string manipulation methods
+}
+```
+
+Ternyata class tersebut tidak hanya bertanggungjawab atas validasi, namun juga pada manipulasi teks dan fitur-fitur pembantu lainnya sehingga menimbulkan smell hub-like modularization dan Large Class karena adanya pemakaian oleh beberapa class lainnya.
+
+### Penyelesaian
+
+- Jika class tersebut mempunyai tanggungjawab yang banyak, disarankan untuk memecahkan menjadi beberapa class dengan [Extract Class](https://refactoring.guru/extract-class).
+- Jika dependensi class disebabkan karena salah tempat, pindahkan member tersebut ke class yang bersangkutan.
+- Gunakan design pattern yang tepat untuk mengurangi jumlah dependensi class, salah satunya adalah [Chain of Responsibility](https://refactoring.guru/design-patterns/chain-of-responsibility) dimana class tersebut berfungsi untuk melakukan pemanggilan berantai antar class atau alternatifnya, menggunakan design pattern [Observer](https://refactoring.guru/design-patterns/observer) dimana class tersebut berfungsi untuk melakukan panggilan kepada class yang diaggregatnya.
+
+#### Penyelesaian pada kasus `java.awt.Font`
+
+Salah satu sugesti dari Girish adalah dengan memindahkan class, dikarenakan adanya beberapa class yang mempunyai member (baik method dan field) yang dapat tempatkan pada class yang seharusnya, salah satunya adalah method `createGlyphVector()` yang mempunyai smell Feature Envy dimana method ini berfungsi hanya untuk mengakses class `GlyphVector` dan membuat object dari class tersebut.
+
+```java
+public GlyphVector createGlyphVector(FontRenderContext frc. CharacterIterator ci) {
+  return (GlyphVector) new StandardGlyphVector(this, ci, frc);
+}
+```
+
+Salah satu saran refactoring adalah dengan memindahkannya ke class `GlyphVector` sehingga class yang bergantung pada method tersebut dapat mengakses langsung pada class `GlyphVector`.
+
+#### Penyelesaian pada kasus utility class
+
+```java
+public class Utilities {
+  public static String toTitleCase(String s) { ... }
+  public static boolean validatePhoneNumber(String phoneNumber) { ... }
+
+  //... other string manipulation methods
+}
+
+public class Validation {
+  public static boolean validateEmail(String email) { ... }
+
+  //... other validation methods
+}
+```
+
+Class `Utility` memegang tanggung jawab lebih dari 1 yaitu validasi dan string manipulation, oleh karenanya diperlukan extract class ke class baru bernama [Validation.java](../tree/master/src/girish/modularization/hub/after/Validation.java) untuk keperluan sehingga pada class [Utility.java](../tree/master/src/girish/modularization/hub/after/Utility.java) cukup dipakai untuk keperluan string manipulation.
+
+### Julukan
+
+- **Bottlenecks**: This smell occurs when a class refers to many other
+classes and is used by many other classes.
+- **Local hubs**: This smell occurs when a type has many immediate dependencies
+and many immediate dependents.
+- **Man-in-the-middle**: This smell occurs when the design has a central class
+that serves as a kind of a mediator for many other classes or even other modules.
+
+### When to Ignore
+
+Pada kasus-kasus aplikasi berskala besar, terkadang ada beberapa *core abstractions* dimana class tersebut berperan penting dalam aplikasi. Salah satu contoh class bertipekan core abstraction adalah `java.lang.Class` dimana class ini menjadi pusat abstraksi di JDK dimana class ini dipakai oleh >1000 class dan bergantung pada 40 class. Meski class ini dapat dicap mempunyai smell Hub-like Modularization smell, namun kasus ini sangat tidak memungkinkan untuk dibatasi jumlahnya karena fungsionalitas yang sangat penting bagi class lain.
+
+---
 
 ### Referensi Bacaan
+
+- Girish Suryanarayana, Ganesh Samarthyam, Tushar Sharma. "Refactoring for Software Design Smells: Managing Technical Debt", Bab 5, Hal 92-122. Elsevier. 2014.
+- Paul C. Jorgensen, "Software Testing: A Craftsman's Approach, Third Edition", Bab 9, Hal 139-146. CRC Press. 2013.
+- Ganesh Samarthyam. "SOLID Principles & Design Patterns," 24 Jun 2016. SlideShare. Available at https://www.slideshare.net/sgganesh/solid-principles-and-design-patterns?from_action=save
+- Brian Mearns, "Circular Dependencies in Dependency Injection," 11 Apr 2018. Medium. Available at https://medium.com/software-ascending/circular-dependencies-in-dependency-injection-403b790daebb
