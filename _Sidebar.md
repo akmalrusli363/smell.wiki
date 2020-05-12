@@ -9,5 +9,5 @@
 - [Girish Suryanarayana Code Smells](Girish-Suryanarayana-Code-Smells) ([repo](https://github.com/mrp130/smell/tree/master/src/girish/))
   - [Abstraction](Abstraction)
   - [Encapsulation](Encapsulation)
-  - Modularization
+  - [Modularization](Modularization)
   - Hirerarchy
