@@ -5,7 +5,7 @@ Semua smell di dalam grup ini berkaitan dengan kesalahan dalam merancang modul-m
 - [Broken Modularization](#broken-modularization)
 - [Insufficient Modularization](#insufficient-modularization)
 - [Cyclically-dependent Modularization](#cyclically-dependent-modularization)
-- [Hub-like Modularization](#hub-like-modularization) | [Link Video](https://www.youtube.com/watch?v=ImUM8T-1fy4&list=PLG_Cu5FmqSk2KHT6lXngRvcOmOzuk4_ju)
+- [Hub-like Modularization](#hub-like-modularization)
 
 ### Filosofi
 
@@ -24,13 +24,17 @@ Menurut Girish Suryanarayana dkk, terdapat 4 prinsip modularization yaitu:
 - **Localize related data and methods** - Kumpulkan field, member, dan method yang mempunyai tanggungjawab yang sama ke dalam 1 abstraksi.
 - **Decompose abstractions to manageable size** - Membagikan sebuah abstraksi yang terlalu besar menjadi beberapa abstraksi (yang imbang ukurannya, tidak terlalu kecil dan tidak terlalu besar) yang disesuaikan dengan tanggungjawab masing-masing abstraksi/class sehingga dapat dimengerti oleh developer.
 - **Create acyclic dependencies** - Sebuah abstraksi seharusnya tidak boleh mengandung dependensi yang *cyclic* dengan class lain baik secara langsung ataupun tidak langsung. Jika digambarkan dalam *dependency graph*, maka graph tersebut tidak boleh terdapat perputaran dependency antar-class. Prinsip ini tentunya bertujuan agar tidak terjadi *domino-effect* ataupun [*shotgun-surgery*](Change-Preventers#shotgun-surgery) karena adanya perubahan dalam satu modul.
-- **Limit dependencies** - Sebuah abstraksi seharusnya dibuat dengan dependensi seminimal mungkin baik *fan-in* (import) maupun *fan-out* (usages for another abstraction). Tujuan dari prinsip tersebut sama dengan *Create acyclic dependencies* yaitu untuk mencegah terjadinya *domino-effect* ataupun [*shotgun-surgery*](Change-Preventers#shotgun-surgery) karena adanya perubahan dalam satu modul.
+- **Limit dependencies** - Sebuah abstraksi seharusnya dibuat dengan dependensi seminimal mungkin baik *fan-in* (import) maupun *fan-out* (usages for another abstraction). Tujuan dari prinsip tersebut sama dengan *Create acyclic dependencies* yaitu untuk mencegah terjadinya *domino-effect* ataupun [*shotgun-surgery*](Change-Preventers#shotgun-surgery) karena adanya perubahan dalam satu modul pelanggar.
 
 Berdasarkan pada pengamatan abstraction smell, terdapat pelanggaran prinsip encapsulation antara lain:
+(field dan method)
 
 | Modularization smell | Pelanggaran prinsip modularization | Penyebab | Martin Fowler smells |
 | --- | --- | --- | --- |
-| | | | |
+| Broken Modularization | Localize related data and methods | 1. Pemisahan data dan method dalam class terpisah<br>2. Method kecolongan bermain dengan class lain | 1. Data Class<br>2. Feature Envy |
+| Insufficient Modularization | Decompose abstractions to manageable size | 1. Class terlalu besar, tidak ada modularization<br>2. Class/method terlalu kompleks | 1. Large class, divergent changes<br>2. Long method |
+| Cyclically-dependent Modularization | Create acyclic dependencies | Class saling dependensi satu sama lain dengan pasangannya atau teman *selingkarnya* | Shotgun Surgery, Feature Envy, Inappropriate Intimacy |
+| Hub-like Modularization | Limit dependencies | Class terlalu banyak dependensi dari class lain atau dependensi masukan dari class lain | Shotgun Surgery (bisa terjadi pada class yang depend dengannya) |
 
 
 ## Broken Modularization
@@ -104,6 +108,8 @@ Pada kedua jenis smell ini, kompleksitas pada suatu method dapat diprediksi deng
 
 Jika magic number cyclomatic complexity dari implementation (satuan method) tersebut **lebih dari 10**, maka smell Insuffient Modularization tipe bloated implementation bisa terjadi pada abstraksi tersebut.
 
+Untuk mengetahui lebih jauh mengenai kompleksitas suatu method/abstraksi secara cyclomatic, dapat dilihat referensi lebih jauh melalui buku "Software Testing: A Craftsman's Approach, Third Edition" karangan Paul C. Jorgensen (Bab 9, Hal 139-146).
+
 ### Penyebab
 
 - **Providing centralized control**: Dimana pada kasus smell ini disebabkan karena adanya pemusatan  kerjaan dan kendali dalam satu abstraksi atau dalam suatu method dalam abstraksi.
@@ -112,7 +118,9 @@ Jika magic number cyclomatic complexity dari implementation (satuan method) ters
 
 ### Penyelesaian
 
-Dikosongkan dulu ya..
+Jika kasus ini berkaitan dengan bloated interface, maka perlu dicek member (method dan field) beserta tanggungjawabnya. Jika member tersebut ternyata berperan diluar tanggungjawab utama class tersebut, extract ke class baru.
+
+Jika kasus ini berkaitan dengan bloated implementation, perlu dicek kompleksitas method sebelum method tersebut dipecahkan/diekstrak ke private helper method. Jika kasus smell ini terjadi berbarengan dengan smell [Multifaceted Abstraction](Abstraction#multifaceted-abstraction), maka pecahkan/ekstrak dan enkapsulasikan setiap pertanggungjawaban dalam masing-masing abstraksi baru atau yang telah ada.
 
 ### Julukan
 
@@ -137,7 +145,7 @@ Dikosongkan dulu ya..
 
 Smell ini terjadi ketika dua atau lebih abstraction saling bergantung satu sama lain baik secara langsung maupun tidak langsung. Smell ini tentunya melanggar [Acyclic Dependencies Principle (ADP)](https://en.wikipedia.org/wiki/Acyclic_dependencies_principle).
 
-Smell ini tidak hanya terjadi secara langsung secara inheritence dan field member, namun juga secara tidak langsung secara variabel dalam method maupun secara parametrik.
+Smell ini tidak hanya terjadi secara langsung secara inheritence dan field member, namun juga secara tidak langsung secara variabel dalam method maupun secara parametrik. Dampak dari smell ini adalah keharusan sang developer untuk menjalankan, tes, dan modifikasi pasangan cyclic class secara bersamaan, yang bahayanya dapat berpotensi terjadinya *domino-effect* ataupun [*shotgun-surgery*](Change-Preventers#shotgun-surgery) karena harus merubah class yang cyclic secara bersamaan atau dalam kasus fatalnya, bisa menjadi "senjata makan tuan" dari class pemanggil methodnya sendiri.
 
 ### Penyebab
 
@@ -203,14 +211,69 @@ private double calculateTax(double amount) {
 }
 ```
 
-Secara tidak langsung, pemanggilan method `getAmount()` dari class `Order` secara tidak langsung menyebabkan adanya cyclic dependency yang menyebabkan ketergantungan yang berputar-putar.
+Secara tidak langsung, pemanggilan method `getAmount()` dari class `Order` secara tidak langsung menyebabkan adanya cyclic dependency yang menyebabkan ketergantungan yang berputar-putar. Selain itu, method dalam class ini dicurigai mempunyai smell lain yaitu [Feature Envy](Couplers#feature-envy) dimana method ini hanya mengakses value dari class lain dan secara multidimensional, smell ini terjadi bagaikan lingkaran setan dimana terjadi *adu colong sandal* antar class sehingga rawan terjadi error karena pasangan class tersebut harus dijalankan, dites, dan diubah bersamaan.
 
 ### Penyelesaian
 
-Untuk mencegah terjadinya cyclic depedency,
+Untuk mencegah terjadinya cyclic depedency, ada berbagai cara untuk menyelesaikan kejadian smell ini yaitu:
+
+- Introduce Interface
+- Breaking cyclic by removing a Dependency
+- Introduce another abstraction
+- Merging the abstractions
+
+Pada kasus class `Order` dan `TaxCalculator`, diketahui bahwa terdapat method `computeAmount()` yang sebetulnya dapat ditempatkan di class `Order` sehingga class `TaxCalculator` cukup mengkalkulasikan pajak dari total transaksi keseluruhan.
+
+```java
+// class Item
+public double getCost() {
+  return cost;
+}
+
+// class Order
+public Vector<Item> getItems() {
+  Vector<Item> items = new Vector<>();
+  for (Item item : this.items) {
+    items.add(new Item(item.getCost()));
+  }
+  return items;
+}
+
+public double getAmount() {
+  return computeAmount() + calc.calculateTax(amount);
+}
+
+private double computeAmount() {
+  TaxCalculator calc = new TaxCalculator();
+  Vector<Item> items = getItems();
+
+  double amount = 0;
+  for (Item item : items) {
+    amount += item.getCost();
+  }
+
+  return amount;
+}
+
+// class TaxCalculator
+private double calculateTax(double amount) {
+  return amount * 0.1;
+}
+```
+
+Sebagai gantinya, kita dapat memindahkan method `computeAmount()` dari class TaxCalculator ke Order sehingga class [TaxCalculator.java](../tree/master/src/girish/modularization/cyclic/after/Order.java) tidak perlu bergantung pada [Order.java](../tree/master/src/girish/modularization/cyclic/after/TaxCalculator.java) untuk mengambil data-data dari Order dan semua kalkulasi biaya cukup dilakukan dari class `Order` dan class `TaxCalculator` cukup mengkalkulasikan berbagai jenis pajak yang akan diaplikasikan kepada total biaya dari class `Order`.
+
+### When to Ignore
+
+Pada kasus **Unit cycles between conceptually related abstractions**, terutama pada kasus class `java.util.regex`, terdapat 2 class yang saling bertukar peran dan saling bergantung satu sama lain yaitu class `Matcher` dan `Pattern`. Dalam kasus tersebut, kedua class memang diciptakan terpisah namun terpakai berbarengan. Meski praktik ini tepat untuk diterapkan, namun dalam beberapa kasus tertentu, terutama pada skala besar, class tetap harus dibagi untuk mencegah adanya masalah yang lebih kompleks.
 
 
 ## Hub-like Dependencies
+
+[Link Video](https://www.youtube.com/watch?v=ImUM8T-1fy4&list=PLG_Cu5FmqSk2KHT6lXngRvcOmOzuk4_ju) |
+[Materi](../tree/master/src/girish/modularization/hub)
+
+![Inner and outer dependencies of a class](img/girish/modularization/hub-1.png "Inner and outer dependencies of a class")
 
 Smell ini terjadi ketika sebuah abstraksi mempunyai banyak dependensi masukan (fan-in) dan/atau abstraksi tersebut bergantung banyak pada abstraksi lain (fan-out). Smell ini sering kali memiliki kombinasi dengan smell lain seperti Large Class/Insufficient Modularization, Divergent Changes, dan Broken Modularization. Smell ini tentunya melanggar Single Responsibility Principle (SRP) karena banyaknya tanggungjawab yang dibebani olehnya.
 
@@ -258,7 +321,7 @@ Ternyata class tersebut tidak hanya bertanggungjawab atas validasi, namun juga p
 
 #### Penyelesaian pada kasus `java.awt.Font`
 
-Salah satu sugesti dari Girish adalah dengan memindahkan class, dikarenakan adanya beberapa class yang mempunyai member (baik method dan field) yang dapat tempatkan pada class yang seharusnya, salah satunya adalah method `createGlyphVector()` yang mempunyai smell Feature Envy dimana method ini berfungsi hanya untuk mengakses class `GlyphVector` dan membuat object dari class tersebut.
+Salah satu sugesti dari Girish adalah dengan memindahkan class, dikarenakan adanya beberapa class yang mempunyai member (baik method dan attribute) yang dapat tempatkan pada class yang seharusnya, salah satunya adalah method `createGlyphVector()` yang mempunyai smell Feature Envy dimana method ini berfungsi hanya untuk mengakses class `GlyphVector` dan membuat object dari class tersebut.
 
 ```java
 public GlyphVector createGlyphVector(FontRenderContext frc. CharacterIterator ci) {
@@ -289,12 +352,9 @@ Class `Utility` memegang tanggung jawab lebih dari 1 yaitu validasi dan string m
 
 ### Julukan
 
-- **Bottlenecks**: This smell occurs when a class refers to many other
-classes and is used by many other classes.
-- **Local hubs**: This smell occurs when a type has many immediate dependencies
-and many immediate dependents.
-- **Man-in-the-middle**: This smell occurs when the design has a central class
-that serves as a kind of a mediator for many other classes or even other modules.
+- **Bottlenecks**: Smell ini terjadi jika ada class yang banyak dipakai kepada class lain.
+- **Local hubs**: Smell ini terjadi ketika sebuah abstraksi punya banyak dependensi dan dipakai oleh banyak class.
+- **Man-in-the-middle**: Smell ini terjadi ketika terdapat central class dalam hirerarki abstraksi yang sering dimanfaatkan sebagai mediator oleh class lain.
 
 ### When to Ignore
 
@@ -306,5 +366,5 @@ Pada kasus-kasus aplikasi berskala besar, terkadang ada beberapa *core abstracti
 
 - Girish Suryanarayana, Ganesh Samarthyam, Tushar Sharma. "Refactoring for Software Design Smells: Managing Technical Debt", Bab 5, Hal 92-122. Elsevier. 2014.
 - Paul C. Jorgensen, "Software Testing: A Craftsman's Approach, Third Edition", Bab 9, Hal 139-146. CRC Press. 2013.
-- Ganesh Samarthyam. "SOLID Principles & Design Patterns," 24 Jun 2016. SlideShare. Available at https://www.slideshare.net/sgganesh/solid-principles-and-design-patterns?from_action=save
+- Ganesh Samarthyam. "SOLID Principles & Design Patterns," 24 Jun 2016. SlideShare. Available at https://www.slideshare.net/sgganesh/solid-principles-and-design-patterns
 - Brian Mearns, "Circular Dependencies in Dependency Injection," 11 Apr 2018. Medium. Available at https://medium.com/software-ascending/circular-dependencies-in-dependency-injection-403b790daebb
