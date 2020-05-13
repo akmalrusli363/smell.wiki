@@ -364,7 +364,9 @@ Pada kasus-kasus aplikasi berskala besar, terkadang ada beberapa *core abstracti
 
 ### Referensi Bacaan
 
-- Girish Suryanarayana, Ganesh Samarthyam, Tushar Sharma. "Refactoring for Software Design Smells: Managing Technical Debt", Bab 5, Hal 92-122. Elsevier. 2014.
+Wiki dan repository ini hanyalah rangkuman dari buku Suryanarayana et al. dengan sedikit tambahan informasi lain. Diharapkan mahasiswa juga membaca sumber aslinya pada bab 5 halaman 92 - 122.
+
+Untuk referensi tambahan mengenai materi modularization, terutama pada topik tertentu, dapat disimak pada referensi berikut:
+
 - Paul C. Jorgensen, "Software Testing: A Craftsman's Approach, Third Edition", Bab 9, Hal 139-146. CRC Press. 2013.
-- Ganesh Samarthyam. "SOLID Principles & Design Patterns," 24 Jun 2016. SlideShare. Available at https://www.slideshare.net/sgganesh/solid-principles-and-design-patterns
 - Brian Mearns, "Circular Dependencies in Dependency Injection," 11 Apr 2018. Medium. Available at https://medium.com/software-ascending/circular-dependencies-in-dependency-injection-403b790daebb
