@@ -1,4 +1,4 @@
-# Smell
+# Code Reengineering - Smell
 
 _Author: mrp130 - Michael Reynaldo Phangtriastu (D5888)_
 
@@ -23,4 +23,4 @@ Buku: Suryanarayana, Girish, Ganesh Samarthyam, and Tushar Sharma. Refactoring f
 Code smell dari buku ini akan dipelajari dan diuji di UAS.
 
 ---
-Semua penjelasan di repository ini diambil dari buku dan [sourcemaking](https://sourcemaking.com/refactoring) atau [refactoring.guru (sumber asli dari sourcemaking)](https://sourcemaking.com/refactoring). Harap mahasiswa juga membaca kembali sumber utamanya. 
+Semua penjelasan di repository ini diambil dari buku dan [sourcemaking](https://sourcemaking.com/refactoring) atau [refactoring.guru (sumber asli dari sourcemaking)](https://sourcemaking.com/refactoring). Harap mahasiswa juga membaca kembali sumber utamanya.
