@@ -10,4 +10,4 @@
   - [Abstraction](Abstraction)
   - [Encapsulation](Encapsulation)
   - [Modularization](Modularization)
-  - Hirerarchy
+  - Hierarchy
