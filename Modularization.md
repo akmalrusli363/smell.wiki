@@ -362,9 +362,9 @@ Class `Utility` memegang tanggung jawab lebih dari 1 yaitu validasi dan string m
 
 ### Julukan
 
-- **Bottlenecks**: Smell ini terjadi jika ada class yang banyak dipakai kepada class lain.
-- **Local hubs**: Smell ini terjadi ketika sebuah abstraksi punya banyak dependensi dan dipakai oleh banyak class.
-- **Man-in-the-middle**: Smell ini terjadi ketika terdapat central class dalam hierarki abstraksi yang sering dimanfaatkan sebagai mediator oleh class lain.
+- **Bottlenecks**: Ada class yang banyak dipakai kepada class lain.
+- **Local hubs**: Sebuah abstraksi punya banyak dependensi dan dipakai oleh banyak class.
+- **Man-in-the-middle**: Terdapat central class dalam hierarki abstraksi yang sering dimanfaatkan sebagai mediator oleh class lain.
 
 ### When to Ignore
 
