@@ -80,6 +80,8 @@ Untuk menuntaskan smell tersebut, ada dua cara penyelesaian smell tersebut yaitu
 
 #### Contoh 1: `java.swing.plaf.windows.XPStyle` margin problems
 
+![Hierarchical view of 'java.swing.plaf.windows.XPStyle'](img/girish/hierarchy/hierarchy-missing-1.png "Hierarchical view of 'java.swing.plaf.windows.XPStyle'")
+
 Salah satu kasus yang disinggung oleh Girish adalah masalah margin dari class `java.swing.plaf.windows.XPStyle` dimana terdapat bagian code yang melakukan cek margin dari ketiga komponen tersebut yaitu `AbstractButton`, `JToolBar`, dan `JTextComponent` yang seharusnya dapat dijadikan interface tersendiri pada method `getBorderInsets(Component c, Insets insets)` sebagai berikut:
 
 ```java
