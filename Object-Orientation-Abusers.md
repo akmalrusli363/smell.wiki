@@ -220,19 +220,19 @@ class [Stack](../tree/master/src/fowler/oo_abusers/refused_bequestafter/Stack.ja
 
 ```java
 public class Stack<E> {
-	private Vector<E> vector = new Vector<>();
+  private Vector<E> vector = new Vector<>();
 
-	public void push(E data) {
-		vector.add(data);
-	}
+  public void push(E data) {
+    vector.add(data);
+  }
 
-	public void pop() {
-		vector.removeElementAt(vector.size()-1);
-	}
+  public void pop() {
+    vector.removeElementAt(vector.size()-1);
+  }
 
-	public E peek() {
-		return vector.elementAt(vector.size()-1);
-	}
+  public E peek() {
+    return vector.elementAt(vector.size()-1);
+  }
 }
 ```
 
@@ -267,9 +267,9 @@ Atau bisa karena tidak mengikuti prinsip DIP ([Dependency Inversion Principle](h
 Contohnya, class [Ghost.java](../tree/master/src/fowler/oo_abusers/alt_classes_with_dif_interfaces/before/Ghost.java) memiliki fungsi `paint` yang bertujuan menggambar Ghost dari spritesheet yang tersedia.
 ```java
 public class Ghost {
-	public void paint(Graphics2D g){
-		//draw Ghost pixel from spritesheet
-	}
+  public void paint(Graphics2D g){
+    //draw Ghost pixel from spritesheet
+  }
 }
 ```
 
@@ -277,9 +277,9 @@ Di sisi lain, class [PacMan.java](../tree/master/src/fowler/oo_abusers/alt_class
 
 ```java
 public class PacMan {
-	public void draw(Graphics2D g){
-		//draw PacMan pixel from spritesheet
-	}
+  public void draw(Graphics2D g){
+    //draw PacMan pixel from spritesheet
+  }
 }
 ```
 
@@ -291,7 +291,7 @@ Untuk contoh kasus ini, kita melakukan [Extract Superclass](https://sourcemaking
 
 ```java
 public interface Drawable {
-	public void draw(Graphics2D g);
+  public void draw(Graphics2D g);
 }
 ```
 
