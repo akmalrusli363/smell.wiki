@@ -408,7 +408,9 @@ Sebagai jalan penyelesaiannya, lakukan [Collapse Hierarchy](https://sourcemaking
 [Link Video](#) |
 [Materi](#)
 
-> Ceritanya ada spesialis batu permata dan batu bumi melakukan klasifikasi terhadap penemuan berbagai jenis batu bumi yang ia beli di Pasar Giok Jatinegara, mulai dari batu berwarna, batu basalt, batu granit, batu akik, batu giok, dan batu-batu lainnya. Namun setelah ia klasifikasi semua jenis batu, ternyata eh ternyata batu-batu yang ia temui dasarnya adalah dari batu yang sangat baku di toko bangunan yaitu batu biasa, batu kali, dan batu pasir :joy:! Kan gila gak lu, capek-capek nelitiin batu bumi malah ujung-ujungnya ternyata batu biasa yang diwarnai saja :joy:!
+> Ceritanya dalam game "Life Society", dikisahkan jika kita sebagai masyarakat (tujuan utamanya adalah sebagai sarana sosialisasi) bisa memelihara hewan peliharaan mulai dari anjing, kucing, hamster, dan kelinci. Namun pada saat developer mengerjakan bagian hewan, hierarki yang dikerjakan ternyata sangat dalam bahkan melebihi hierarki karakter player sendiri. Bayangin, hierarki kucing aja terbagi atas berbagai sub-behavior berdasarkan jenis belum lagi dengan anjing, kelinci, hamster, dan hewan peliharaan lainnya :cat::dog::hamster::rabbit:!
+> 
+> Malah jadi kepikiran lagi, ini kita main game "Life Society" biar bisa gaet banyak orang atau malah pengen jadi kolekor hewan peliharaan? :joy::joy_cat:
 
 
 ## Rebellious Hierarchy *(coming soon)*
@@ -416,7 +418,7 @@ Sebagai jalan penyelesaiannya, lakukan [Collapse Hierarchy](https://sourcemaking
 [Link Video](#) |
 [Materi](#)
 
-> Ada banyak jenis air putih yang bisa diminum secara langsung mulai dari air mineral, air soda, air isotonik, hingga minuman alkohol. Namun ada satu kejadian ketika seseorang **hampir meminum botol air putih AWUA** yang ternyata **berisikan air aki**, padahal **air ini tidak boleh dikonsumsi** dikarenakan membahayakan kesehatan dan tentunya mengandung asam sulfat yang tinggi! Kan bahaya bisa *mati alias meninggal alias wafat alias Innalilahi* kalo sampai keminum air aki yang dikira air putih??
+> Ada banyak jenis air putih yang bisa diminum secara langsung mulai dari air mineral, air soda, air isotonik, hingga minuman alkohol. Namun ada satu kejadian ketika seseorang **hampir meminum botol air putih AWUA** yang ternyata **berisikan air aki**, padahal **air ini tidak boleh dikonsumsi** dikarenakan membahayakan kesehatan dan tentunya mengandung asam sulfat yang tinggi! Kan bahaya bisa *mati alias meninggal alias wafat alias Innalilahi* kalo sampai keminum air aki yang dikira air putih?? :scream::coffin:
 >
 > Saya sih bilang ini terlalu tega ke orang yang membuat kebingungan orang lain dari **air AWUA isi air aki** yang dikira isinya air AWUA beneran!
 
@@ -442,7 +444,7 @@ Sebagai jalan penyelesaiannya, lakukan [Collapse Hierarchy](https://sourcemaking
 [Link Video](#) |
 [Materi](#)
 
-> Lagi.. Mamaknya minta uang sama anaknya..
+> Lagi.. Mama-nya minta duit dulu sama anaknya.. Emangnya mama ngutang apa sampai harus minta duit anaknya? Kan mama yang kasih jatah uang jajan sembari biayai kuliah dan kos aku selama kuliah? :frowning:
 
 
 ---
