@@ -37,7 +37,7 @@ if(shape.equalsIgnoreCase("square")){
 }
 ```
 
-Kedua class tersebut akan melanggar OCP. Bayangkan bila ada tipe `Shape` baru yang perlu dibuat, tentu saja akan bertambah lagi `if` di masing-masing ShapePrinter dan CharNeededCounter.
+Kedua class tersebut akan melanggar OCP. Bayangkan bila ada tipe `Shape` baru yang perlu dibuat, tentu saja akan bertambah lagi `if` di masing-masing `ShapePrinter` dan `CharNeededCounter`.
 
 Misal bertambah logic shape `Circle`. Violasi OCP terjadi di 2 class tersebut.
 ```java
