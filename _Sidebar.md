@@ -11,4 +11,5 @@
   - [Encapsulation](Encapsulation)
   - [Modularization](Modularization)
   - [Hierarchy](Hierarchy)
+- [Coupling & Cohesion](Coupling-and-Cohesion)
 - [SOLID Principles](SOLID-Principles)
