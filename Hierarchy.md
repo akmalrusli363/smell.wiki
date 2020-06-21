@@ -436,11 +436,21 @@ Misal pada sebuah hierarki dalam game MineBlock bernama `Entity` yang terdiri at
 
 Pada kasus ini disebutkan bahwa dalam pengelompokkan hierarki pada bagian creature terdapat intermediate type yang seharusnya tidak perlu dibuatkan yaitu:
 
-- `Farmable->Livestock->(Cow, Chicken)`
+- `Farmable->Stock->(Livestock->(Cow, Pig), Poultry->(Chicken))`
 - `Flying->Winged->(Dragon)`
 - `Undead->((Ghost->Spook), (Human->(Skull, Zombie)))`
 
 Dimana pada ketiga intermediate type tersebut seharusnya dapat dicollapse alias disatukan sebagai class tersendiri untuk mencegah adanya speculative hierarchy meski class tersebut meliputi adanya member yang dapat dipisahkan demi keperluan tambahan creature baru di waktu yang akan mendatang.
+
+![Hierarchy after some deep hierarchy collapses](img/girish/hierarchy/hierarchy-deep-2.png "Hierarchy after some deep hierarchy collapses")
+
+### Julukan
+
+- **Distorted hierarchy**: Smell ini terjadi ketika inheritance hierarchy terlalu dalam dan ramping *(too narrow and deep)*.
+
+### When to Ignore
+
+Pada kasus Framework dan Library, hierarchy tersebut sengaja dibuat cukup dalam diciptakan untuk mempermudah pemakaian kembali oleh class lain, terutama bagi pemakai framework dan library.
 
 
 ## Rebellious Hierarchy *(coming soon)*
@@ -573,7 +583,42 @@ Jika ada method tambahan yang perlu ditambahkan pada interface dan class impleme
 
 ### Julukan
 
-- [**Refused Bequest**](Object-Orientation-Abusers#refused-bequest): dimana smell ini menolak inheritance dari supertype. Smell ini dapat melanggar Interface Segregation Principle (ISP) maupun Liskov Substitution Principle (LSP) dalam object konteks method yang dilanggarnya.
+- [**Refused Bequest**](Object-Orientation-Abusers#refused-bequest): Smell ini terjadi karena penolakan inheritance dari subtype terhadap supertype. Smell ini dapat melanggar Interface Segregation Principle (ISP) maupun Liskov Substitution Principle (LSP) dalam object konteks method yang dilanggarnya.
+- **Refused parent bequest**: Subclass menurunkan interface method secara private atau menurunkan method tanpa behaviour.
+- **Naughty children**: Subclass tidak mau menerima method yang diterima dari superclass.
+- **Premature interface abstraction**: Jumlah method dalam inheritance terlalu banyak sehingga tidak semua class turunannya menerima method tersebut.
+
+### When to Ignore
+
+#### Yet-to-be implemented functionality
+
+Pada kasus ini salah satu class turunannya sengaja mengosongkan method yang diterima dari abstract class karena keterbatasan waktu/akan dikerjakan di lain hari.
+
+![EditorKit hierarchy](img/girish/hierarchy/hierarchy-rebellious-3.png "EditorKit hierarchy")
+
+Salah satu contohnya adalah class `javax.swing.text.rtf.RTFEditorKit`, dimana pada class tersebut terdapat method `write()` yang diturunkan dari `EditorKit` ditolak dengan melemparkan `IOException` dengan alasan karena masalah keterbatasan waktu.
+
+```java
+public void write(Writer out, Document doc, int pos, int len) throws IOException, BadLocationException {
+  throw new IOException(“RTF is an 8-bit format”);
+}
+```
+
+#### Performance considerations
+
+Beberapa hierarchy class terkadang memiliki class dimana class tersebut menolak beberapa method inheritance dari parentnya dengan alasan performa sehingga method dalam class tersebut dibiarkan kosong begitu saja.
+
+Salah satu contoh kasusnya adalah hierarki class `java.swing.JLabel` terhadap class turunannya, `DefaultListCellRenderer`, `DefaultTableCellRenderer`, dan `DefaultTreeCellRenderer` dimana ketiga class tersebut menolak kelima method yaitu `invalidate()`, `validate()`, `revalidate()`, `repaint()`, `isOpaque()`, dan `firePropertyChange()` dengan membiarkannya kosong dengan alasan sebagai berikut:
+
+> “Implementation Note: This class overrides invalidate, validate, revalidate, repaint, isOpaque, and firePropertyChange solely to improve performance. If not overridden, these frequently called methods would execute code paths that are unnecessary for the default list cell renderer. If you write your own renderer, take care to weigh the benefits and drawbacks of overriding these methods.”
+
+Hal itu tentunya ditujukan dengan segi performance karena method yang dipanggil dari Default Renderer tidak berguna pada renderer tersebut sehingga mengosongkan method yang diturunkan dapat menghemat resources dari ketiga class tersebut.
+
+#### Avoiding complex design
+
+Pada beberapa kasus smell hierarki ini, disebutkan bahwa terdapat beberapa class yang sengaja membiarkan method tersebut kosong ataupun ditolak dengan berbagai cara memang telah dipertimbangkan sedemikian rupa agar tidak terjadi ledakan class seperti yang direferensikan pada smell [Missing Encapsulation](Encapsulation#missing-encapsulation).
+
+Beberapa class dalam Java, terutama class `UnmodifiableList` dan `UnmodifiableMap` dalam JDK7 sengaja menolak ketiga method dengan kemampuan merubah List dan Map yaitu `add()`, `set()`, dan `remove()` dengan pertimbangan dari designer dan developer yaitu untuk mencegah ledakan class dan interface dalam JDK ketika class tersebut dikelola lebih jauh lagi.
 
 
 ## Broken Hierarchy *(coming soon)*
