@@ -170,7 +170,7 @@ Refused bequest arti harafiahnya adalah "menolak warisan". Dalam smell ini, sebu
 
 Dalam contoh kasus pertama, terdapat class [Stack.java](../tree/master/src/fowler/oo_abusers/refused_bequest/before/Stack.java) yang melakukan extends terhadap `java.util.Vector`.
 
-Di dalam class [Stack](../tree/master/src/fowler/oo_abusers/refused_bequestbefore/Stack.java), terdapat fungsi standar sebuah stack LIFO. yaitu: pop, push, dan peek.
+Di dalam class [Stack](../tree/master/src/fowler/oo_abusers/refused_bequestbefore/Stack.java), terdapat fungsi standar sebuah stack LIFO yaitu: pop, push, dan peek.
 
 ```java
 public void push(E data) {
@@ -216,7 +216,7 @@ Hal ini menjadi code smell **Refused Bequest**, karena class Stack menolak waris
 
 #### Penyelesaian
 
-![Change inheritance into delegation](https://refactoring.guru/images/refactoring/content/smells/refused-bequest-03.png "Pindahkan arah hierarki dan gantikan inheritence dengan delegasi!")
+![Change inheritance into delegation](https://refactoring.guru/images/refactoring/content/smells/refused-bequest-03.png "Pindahkan arah hierarki dan gantikan inheritance dengan delegasi!")
 
 Untuk contoh kasus ini, kita melakukan [Replace Inheritance with Delegation](https://sourcemaking.com/refactoring/replace-inheritance-with-delegation).
 
