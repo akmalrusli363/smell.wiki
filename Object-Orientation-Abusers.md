@@ -247,11 +247,11 @@ Java sudah memiliki class Stack-nya sendiri di package `java.util`. Class Stack 
 ## Refused Bequest (Liskov Substitution Violation)
 
 [before](../tree/master/src/fowler/oo_abusers/refused_bequest_2/before) |
-[after](../tree/master/src/fowler/oo_abusers/refused_bequest_2/after) |
+[after](../tree/master/src/fowler/oo_abusers/refused_bequest_2/after)
 
-> Aku pernah diminta untuk implement suatu abstract class namun saya rada-rada benci sama fitur yang enggan class ini pakai makanya saya `return null` aja atau lempar exception berupa `UnsupportedOperationException` karena dianggap useless bagi class itu. Lah kalo misalnya code saya dianggap jorok, lalu diapakan itu class yang saya implement dari abstract class?
+Refused bequest arti harafiahnya adalah "menolak warisan". Dalam smell ini, sebuah class turunan tidak memakai seluruh method hasil extendsnya. Hal ini mengarah ke violasi LSP dan/atau ISP.
 
-Refused bequest arti harafiahnya adalah "menolak warisan". Dalam smell ini, sebuah class turunan tidak memakai seluruh method hasil extendsnya. Hal ini mengarah ke violasi LSP dan/atau ISP. Pada kasus pelanggaran LSP, disebutkan bahwa terdapat method turunan yang mendelegasikan ke method turunan lainnya.
+Pada kasus pelanggaran LSP, disebutkan bahwa terdapat method turunan yang mendelegasikan ke method turunan lainnya.
 
 Perhatikan contoh [Square.java](../tree/master/src/fowler/oo_abusers/refused_bequest/before/Square.java) di package `before`.
 
