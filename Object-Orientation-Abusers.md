@@ -152,9 +152,8 @@ Vector<Location> shortestPath(){
 
 [sourcemaking](https://sourcemaking.com/refactoring/smells/refused-bequest) |
 [refactoring.guru](https://refactoring.guru/smells/refused-bequest) |
-[before](../tree/master/src/fowler/oo_abusers/refused_bequest/before) |
-[after](../tree/master/src/fowler/oo_abusers/refused_bequest/after) |
-[contoh alternatif](../tree/master/src/fowler/oo_abusers/refused_bequest_2/)
+[contoh 1 (ISP)](../tree/master/src/fowler/oo_abusers/refused_bequest/) |
+[contoh 2 (LSP)](../tree/master/src/fowler/oo_abusers/refused_bequest_2/)
 
 ### Penjelasan Smell
 
@@ -166,7 +165,10 @@ Refused bequest arti harafiahnya adalah "menolak warisan". Dalam smell ini, sebu
 
 ### Refused Bequest (Interface Segregation Violation)
 
-Dalam contoh kasus, terdapat class [Stack.java](../tree/master/src/fowler/oo_abusers/refused_bequest/before/Stack.java) yang melakukan extends terhadap `java.util.Vector`. Untuk pembahasan alternatif yaitu mengenai inheritance Rectangle terhadap Square, dapat dilihat melalui [link ini](../tree/master/src/fowler/oo_abusers/refused_bequest_2/).
+[before](../tree/master/src/fowler/oo_abusers/refused_bequest/before) |
+[after](../tree/master/src/fowler/oo_abusers/refused_bequest/after)
+
+Dalam contoh kasus pertama, terdapat class [Stack.java](../tree/master/src/fowler/oo_abusers/refused_bequest/before/Stack.java) yang melakukan extends terhadap `java.util.Vector`.
 
 Di dalam class [Stack](../tree/master/src/fowler/oo_abusers/refused_bequestbefore/Stack.java), terdapat fungsi standar sebuah stack LIFO. yaitu: pop, push, dan peek.
 
@@ -184,11 +186,11 @@ public E peek() {
 }
 ```
 
-Namun, terdapat satu masalah. java.util.Vector memiliki banyak fungsi yang memungkinkan class melakukan manipulasi data di dalam array (misalnya bisa hapus data menggunakan indeks). Tentu saja ini melanggar prinsip LIFO (Last-In First-Out).
+Namun, terdapat satu masalah. `java.util.Vector` memiliki banyak fungsi yang memungkinkan class melakukan manipulasi data di dalam array (misalnya bisa hapus data menggunakan indeks). Tentu saja ini melanggar prinsip LIFO (Last-In First-Out).
 
 ![Wrong inheritancy of animal and chair](https://refactoring.guru/images/refactoring/content/smells/refused-bequest-02.png "Ada penolakan inheritance dari kursi terhadap hewan")
 
-Oleh karena itu, di class Stack, diakali dengan cara melakukan override pada masing-masing fungsi java.util.Vector yang tidak ingin digunakan, dan kita menghilangkan kinerjanya dengan cara menghapus pemanggilan super.
+Oleh karena itu, di class Stack, diakali dengan cara melakukan override pada masing-masing fungsi `java.util.Vector` yang tidak ingin digunakan, dan kita menghilangkan kinerjanya dengan cara menghapus pemanggilan `super`.
 
 Sebelumnya seperti ini:
 ```java
@@ -210,7 +212,7 @@ public synchronized E remove(int index) {
 }
 ```
 
-Hal ini menjadi code smell **Refused Bequest**, karena class Stack menolak warisan dari class Vector.
+Hal ini menjadi code smell **Refused Bequest**, karena class Stack menolak warisan dari class Vector. Hal ini tentunya melanggar prinsip Interface Segregation Principle yang mengharuskan pembagian method dalam abstrak terbagi rata sesuai kebutuhan subclassnya dan tidak boleh ditolak oleh subclass tersebut.
 
 #### Penyelesaian
 
