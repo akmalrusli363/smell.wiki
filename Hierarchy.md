@@ -430,7 +430,7 @@ Smell ini tentunya melanggar aturan hierarki yaitu "Apply meaningful generalizat
 
 ### Contoh
 
-Misal pada sebuah hierarki dalam game MineBlock bernama `Entity` yang terdiri atas `Particle`, `Mob`, dan `Projectile` dimana masing-masing class mempunyai subclass yang memiliki peran yang berbeda hingga pada tingkatan creature.
+Misal pada sebuah hierarki dalam game MineBlock bernama `Entity` yang terdiri atas `Particle`, `Mob (Creature)`, dan `Projectile` dimana masing-masing class mempunyai subclass yang memiliki peran yang berbeda hingga pada tingkatan creature.
 
 ![Hierarchy of entity and creatures](img/girish/hierarchy/hierarchy-deep-1.png "Hierarchy of entity and creatures")
 
@@ -509,7 +509,7 @@ public class Rectangle implements Shape {
   }
 }
 
-pulic class Cube extends Shape {
+public class Cube extends Shape {
   int l, w, h;
 
   @Override
@@ -559,7 +559,7 @@ public class Rectangle implements Shape2D {
   }
 }
 
-pulic class Cube extends Shape3D {
+public class Cube extends Shape3D {
   int l, w, h;
 
   @Override
@@ -628,24 +628,24 @@ Beberapa class dalam Java, terutama class `UnmodifiableList` dan `UnmodifiableMa
 
 > POKOKNYA KITA BERDUA CERAI HARI INI JUGA :broken_heart:! Udah capek-capek pasangan suami-istri ingin punya anak, eh.. diceraikan dan anaknya gak boleh tahu dosa-dosanya suami-istrinya sendiri! Kan tega sampai bikin anaknya gak mau tahu sama orang tuanya sendiri dan ujung-ujungnya durhaka sama orang tua sendiri!
 
-Smell ini terjadi karena hubungan antar superclass dengan subclass yang tidak bersifat **IS-A** yang mengakibatkan hubungan hierarki tersebut terputus.
+Smell ini terjadi karena hubungan antar superclass dengan subclass yang tidak bersifat **`is-a`** yang mengakibatkan hubungan hierarki tersebut terputus.
 
 Ada tiga jenis broken hierarchy:
 
-1. Hubungan superclass dan subclass yang seharusnya **IS-A** (yang dapat diturunkan dengan keyword `extends` atau `implements`) malah diubah relasinya sebagai **HAS-A** sehingga relasi antar kedua class terputus.
-2. Hubungan base class dengan implementer yang seharusnya **HAS-A** (hubungan delegatif/aggregates) malah dipaksakan untuk berelasi sebagai **IS-A** (inhertied superclass-subclass).
+1. Hubungan superclass dan subclass yang seharusnya **`is-a`** (yang dapat diturunkan dengan keyword `extends` atau `implements`) malah diubah relasinya sebagai **`has-a`** sehingga relasi antar kedua class terputus.
+2. Hubungan base class dengan implementer yang seharusnya **`has-a`** (hubungan delegatif/aggregates) malah dipaksakan untuk berelasi sebagai **`is-a`** (inhertied superclass-subclass).
 3. Hubungan base class dan subclass yang terbalik, sehingga terdapat hierarki yang seharusnya tidak mendapatkan peran yang seharusnya malah harus menerimanya.
 
 ### Penyebab
 
-- **Inheritance for implementation reuse**: Inheritance dipakai untuk penerapan reusability untuk menurunkan method-method supertype melalui hubungan **IS-A** namun dengan cara yang salah.
+- **Inheritance for implementation reuse**: Inheritance dipakai untuk penerapan reusability untuk menurunkan method-method supertype melalui hubungan **`is-a`** namun dengan cara yang salah.
 - **Incorrect application of inheritance**: Penerapan inheritance yang salah bahkan dipaksakan menyebabkan hubungan relasi antar class menjadi terputus.
 
 ### Penyelesaian
 
 Ada beberapa cara penyelesaian kasus smell broken hierarchy, yaitu:
 
-- Replace inheritance with delegation, yaitu mengubah hubungan **IS-A** yang dipaksakan menjadi **HAS-A** (delegasi).
+- Replace inheritance with delegation, yaitu mengubah hubungan **`is-a`** yang dipaksakan menjadi **`has-a`** (delegasi).
 - Menerapkan pattern yang sesuai dengan hierarki yang terputus misalnya composite pattern.
 - Membalikkan hubungan inheritance.
 - Introduce common supertype sesuai konteks yang diperlukan.
@@ -654,7 +654,7 @@ Ada beberapa cara penyelesaian kasus smell broken hierarchy, yaitu:
 
 **Vector** merupakan dynamic array dengan kemampuan push/pop pada index yang diinginkan user sedangkan **Stack** merupakan linked list yang bersifat (LIFO/Last In First Out) dimana Stack hanya dapat melakukan push/pop/peek pada titik tertentu.
 
-Secara konseptual, hubungan **Vector** dan **Stack** hanya boleh terjadi secara deklaratif/delegatif (HAS-A) namun dipaksakan sebagai hubungan inheritance (IS-A) yang sebagian method dari **Vector** ditolak **Stack** itu sendiri.
+Secara konseptual, hubungan **Vector** dan **Stack** hanya boleh terjadi secara deklaratif/delegatif (`has-a`) namun dipaksakan sebagai hubungan inheritance (`is-a`) yang sebagian method dari **Vector** ditolak **Stack** itu sendiri.
 
 ![Vector and Stack inheritancy](img/girish/hierarchy/hierarchy-broken-1.png "Vector and Stack inheritancy")
 
@@ -705,11 +705,11 @@ public synchronized E remove(int index) {
 }
 ```
 
-Smell ini tentunya saling bersebrangan dengan **Rebellious Hierarchy** namun disebabkan oleh hubungan relasi yang salah antara superclass dan subclass yang salah dan hubungan HAS-A yang dipaksakan sebagai hubungan IS-A sehingga terdapat beberapa method ditolak oleh subclass.
+Smell ini tentunya saling bersebrangan dengan **Rebellious Hierarchy** namun disebabkan oleh hubungan relasi yang salah antara superclass dan subclass yang salah dan hubungan `has-a` yang dipaksakan sebagai hubungan `is-a` sehingga terdapat beberapa method ditolak oleh subclass.
 
 ![Vector and Stack delegation](img/girish/hierarchy/hierarchy-broken-2.png)
 
-Sebagai solusinya, ubah hubungan IS-A yang terjadi antara kedua class tersebut sebagai hubungan delegatif (HAS-A) sehingga `Stack` dapat memanfaatkan `Vector` sebagai media penampungan dan mendelegasikan setiap kebutuhan dari `Stack` kepada `Vector`, namun tidak terakses oleh class lain.
+Sebagai solusinya, ubah hubungan `is-a` yang terjadi antara kedua class tersebut sebagai hubungan delegatif (`has-a`) sehingga `Stack` dapat memanfaatkan `Vector` sebagai media penampungan dan mendelegasikan setiap kebutuhan dari `Stack` kepada `Vector`, namun tidak terakses oleh class lain.
 
 ```java
 public class Stack<E> {

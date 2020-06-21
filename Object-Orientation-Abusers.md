@@ -170,7 +170,7 @@ Refused bequest arti harafiahnya adalah "menolak warisan". Dalam smell ini, sebu
 
 Dalam contoh kasus pertama, terdapat class [Stack.java](../tree/master/src/fowler/oo_abusers/refused_bequest/before/Stack.java) yang melakukan extends terhadap `java.util.Vector`.
 
-Di dalam class [Stack](../tree/master/src/fowler/oo_abusers/refused_bequestbefore/Stack.java), terdapat fungsi standar sebuah stack LIFO yaitu: pop, push, dan peek.
+Di dalam class [Stack](../tree/master/src/fowler/oo_abusers/refused_bequest/before/Stack.java), terdapat fungsi standar sebuah stack LIFO yaitu: pop, push, dan peek.
 
 ```java
 public void push(E data) {
