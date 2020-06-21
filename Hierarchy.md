@@ -48,9 +48,9 @@ Berdasarkan pada pengamatan hierarchy smell, terdapat pelanggaran prinsip hierar
 | Speculative Hierarchy | Apply meaningful generalization | Adanya class yang dibuatkan oleh developer karena alasan spekulatif untuk memenuhi kasus tertentu | Speculative Generalities |
 | Deep Hierarchy | Apply meaningful generalization | Pembuatan hierarki terlalu besar dan terlalu dalam subclass levelnya. | - |
 | Rebellious Hierarchy | Ensure substitutability | Subclass menolak behaviour dari superclass | Refused Bequest |
-| Broken Hierarchy | Ensure substitutability | Hubungan relationship antar superclass dan subclass terputus meski ada inheritance | ? |
-| Multipath Hierarchy | Avoid redundant paths | Subclass (cucu) mengambil jalan pintas inheritance ke base class | ? |
-| Cyclic Hierarchy | Ensure proper ordering | Superclass bergantung pada subclass | Feature Envy |
+| Broken Hierarchy | Ensure substitutability | Hubungan relationship antar superclass dan subclass terputus karena ada pemaksaan hubungan inheritance | Refused Bequest (ISP) |
+| Multipath Hierarchy | Avoid redundant paths | Subclass (cucu) mengambil jalan pintas inheritance ke base class | - |
+| Cyclic Hierarchy | Ensure proper ordering | Superclass bergantung pada subclass | Feature Envy, Inappropriate Intimacy |
 
 
 ## Missing Hierarchy
