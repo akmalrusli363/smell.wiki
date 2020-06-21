@@ -405,7 +405,7 @@ Sebagai jalan penyelesaiannya, lakukan [Collapse Hierarchy](https://sourcemaking
 - **List-like inheritance hierarchies**: Dalam hierarki terdapat beberapa class yang dipersiapkan untuk keperluan spekulatif, seolah-oleh berisikan list kosong dalam hierarki.
 
 
-## Deep Hierarchy *(coming soon)*
+## Deep Hierarchy
 
 [Link Video](#) |
 [Materi](#)
@@ -453,7 +453,7 @@ Dimana pada ketiga intermediate type tersebut seharusnya dapat dicollapse alias 
 Pada kasus Framework dan Library, hierarchy tersebut sengaja dibuat cukup dalam diciptakan untuk mempermudah pemakaian kembali oleh class lain, terutama bagi pemakai framework dan library.
 
 
-## Rebellious Hierarchy *(coming soon)*
+## Rebellious Hierarchy
 
 [Link Video](#) |
 [Materi](#)
@@ -621,7 +621,7 @@ Pada beberapa kasus smell hierarki ini, disebutkan bahwa terdapat beberapa class
 Beberapa class dalam Java, terutama class `UnmodifiableList` dan `UnmodifiableMap` dalam JDK7 sengaja menolak ketiga method dengan kemampuan merubah List dan Map yaitu `add()`, `set()`, dan `remove()` dengan pertimbangan dari designer dan developer yaitu untuk mencegah ledakan class dan interface dalam JDK ketika class tersebut dikelola lebih jauh lagi.
 
 
-## Broken Hierarchy *(coming soon)*
+## Broken Hierarchy
 
 [Link Video](#) |
 [Materi](#)
@@ -732,7 +732,7 @@ public class Stack<E> {
 Pada class `Vector` hasil perubahan relationship, fungsi-fungsi Stack LIFO yaitu pop, push, dan peek didelegasikan ke Vector untuk add/remove/get object sesuai kebutuhan `Stack` itu sendiri.
 
 
-## Multipath Hierarchy *(coming soon)*
+## Multipath Hierarchy
 
 [Link Video](#) |
 [Materi](#)
@@ -767,7 +767,7 @@ Cara termudah dan paling instan dalam menyelesaikan kasus smell ini adalah denga
 - **Repeated inheritance**: Class diturunkan dari turunannya yang sama berulang kali melalui jalur yang berbeda.
 
 
-## Cyclic Hierarchy *(coming soon)*
+## Cyclic Hierarchy
 
 [Link Video](#) |
 [Materi](#)
