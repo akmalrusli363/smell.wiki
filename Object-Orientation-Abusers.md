@@ -3,7 +3,8 @@ Semua smell di dalam grup ini berkaitan dengan penerapan prinsip OOP yang kurang
 
 - [Switch Statements](#switch-statements)
 - [Temporary Field](#temporary-field)
-- [Refused Bequest](#refused-bequest)
+- [Refused Bequest (ISP)](#refused-bequest-(Interface-Segregation-Violation))
+- [Refused Bequest (LSP)](#refused-bequest-(Liskov-Substitution-Violation))
 - [Alternative Classes with Different Interfaces](#alternative-classes-with-different-interfaces)
 
 ## Switch Statements
@@ -146,7 +147,7 @@ Vector<Location> shortestPath(){
 ```
 
 
-## Refused Bequest
+## Refused Bequest (Interface Segregation Violation)
 
 [sourcemaking](https://sourcemaking.com/refactoring/smells/refused-bequest) |
 [refactoring.guru](https://refactoring.guru/smells/refused-bequest) |
@@ -162,7 +163,7 @@ Vector<Location> shortestPath(){
 
 Refused bequest arti harafiahnya adalah "menolak warisan". Dalam smell ini, sebuah class turunan tidak memakai seluruh method hasil extendsnya. Hal ini mengarah ke violasi LSP dan/atau ISP.
 
-Dalam contoh kasus, terdapat class [Stack.java](../tree/master/src/fowler/oo_abusers/refused_bequestbefore/Stack.java) yang melakukan extends terhadap `java.util.Vector`. Untuk pembahasan alternatif yaitu mengenai inheritance Rectangle terhadap Square, dapat dilihat melalui [link ini](../tree/master/src/fowler/oo_abusers/refused_bequest_2/).
+Dalam contoh kasus, terdapat class [Stack.java](../tree/master/src/fowler/oo_abusers/refused_bequest/before/Stack.java) yang melakukan extends terhadap `java.util.Vector`. Untuk pembahasan alternatif yaitu mengenai inheritance Rectangle terhadap Square, dapat dilihat melalui [link ini](../tree/master/src/fowler/oo_abusers/refused_bequest_2/).
 
 Di dalam class [Stack](../tree/master/src/fowler/oo_abusers/refused_bequestbefore/Stack.java), terdapat fungsi standar sebuah stack LIFO. yaitu: pop, push, dan peek.
 
@@ -216,7 +217,7 @@ Untuk contoh kasus ini, kita melakukan [Replace Inheritance with Delegation](htt
 
 Hubungan `is-a` tidak cocok untuk Stack dan Vector. Kita ubah hubungannya menjadi hubungan `has-a`.
 
-class [Stack](../tree/master/src/fowler/oo_abusers/refused_bequestafter/Stack.java) menyimpan java.util.Vector sebagai field-nya. Pop, push, dan peek dilakukan dengan Vector ini.
+class [Stack](../tree/master/src/fowler/oo_abusers/refused_bequest/after/Stack.java) menyimpan java.util.Vector sebagai field-nya. Pop, push, dan peek dilakukan dengan Vector ini.
 
 ```java
 public class Stack<E> {
@@ -241,6 +242,70 @@ public class Stack<E> {
 #### java.util.Stack
 
 Java sudah memiliki class Stack-nya sendiri di package `java.util`. Class Stack disini dibuat sendiri hanya untuk keperluan studi kasus. FYI, java.util.Stack adalah hasil inherit dari java.util.Vector. Anda dapat menghapus data di tengah-tengah Stack layaknya menggunakan Vector.
+
+
+## Refused Bequest (Liskov Substitution Violation)
+
+[before](../tree/master/src/fowler/oo_abusers/refused_bequest_2/before) |
+[after](../tree/master/src/fowler/oo_abusers/refused_bequest_2/after) |
+
+> Aku pernah diminta untuk implement suatu abstract class namun saya rada-rada benci sama fitur yang enggan class ini pakai makanya saya `return null` aja atau lempar exception berupa `UnsupportedOperationException` karena dianggap useless bagi class itu. Lah kalo misalnya code saya dianggap jorok, lalu diapakan itu class yang saya implement dari abstract class?
+
+Refused bequest arti harafiahnya adalah "menolak warisan". Dalam smell ini, sebuah class turunan tidak memakai seluruh method hasil extendsnya. Hal ini mengarah ke violasi LSP dan/atau ISP. Pada kasus pelanggaran LSP, disebutkan bahwa terdapat method turunan yang mendelegasikan ke method turunan lainnya.
+
+Perhatikan contoh [Square.java](../tree/master/src/fowler/oo_abusers/refused_bequest/before/Square.java) di package `before`.
+
+```java
+@Override
+public void setWidth(float width) {
+  this.setHeight(width);
+}
+
+@Override
+public void setHeight(float height) {
+  this.height = this.width = height;
+}
+```
+
+Karena class Square memiliki invariant width dan height harus sama, maka class Square pun melakukan overriding seperti diatas agar widt hdan height selalu disamakan ketika di-set.
+
+Dalam kasus ini, penolakan warisan terjadi saat Square melakukan override pada fungsi setter parent-nya.
+
+Masalah terjadi ketika [code ini](../tree/master/src/fowler/oo_abusers/refused_bequest/before/RectangleTest.java) dijalankan:
+
+```java
+@Test
+void test() {
+  foo(new Rectangle());
+  foo(new Square());
+}
+
+void foo(Rectangle r) {
+  r.setHeight(10);
+  r.setWidth(20);
+  assertEquals(200, r.area());
+}
+```
+
+Fungsi foo memiliki parameter Rectangle. Tentunya, fungsi ini berekspektasi bahwa parameter Rectangle berperilaku sebagaimananya persegi panjang. Bila height = 10, width = 20, maka area 200.
+
+Sayangnya, unit test tersebut akan failed. Karena ketika `foo(new Square());`, terjadi:
+
+```
+expected: <200.00> but was: <400.0>
+```
+
+Fungsi foo mendapatkan area Square adalah 400 karena ketika width di-set 20, height pun turut diubah menjadi 20.
+
+### Penyelesaian
+
+Rectangle dan Square (dan Triangle) memiliki struktur yang serupa, dilakukan extract class, menjadi abstract class [Shape2D](../tree/master/src/fowler/oo_abusers/refused_bequest/after/Shape2D.java). Kemudian semua class lain menjadi subclass dari abstract class ini. Silakan cek code di package [`after`](../tree/master/src/fowler/oo_abusers/refused_bequest/after/).
+
+### Tambahan
+
+Kasus ini merupakan contoh umum untuk menjelaskan violasi Liskov Subtitution Principle (LSP). Kasus ini dikenal dengan [square-rectangle problem](https://en.wikipedia.org/wiki/Circle%E2%80%93ellipse_problem).
+
+Wajar bila Anda pernah melakukan violasi LSP ketika baru belajar konsep OOP di semester lalu. Square dan Rectangle terkesan memiliki hubungan is-a, namun ternyata tidak boleh karena dalam kasus ini, Square hanya meminjam sebagian behavior dari Rectangle (fungsi area). Sedangkan behavior yang lain, malah ditimpa.
 
 
 ## Alternative Classes with Different Interfaces
