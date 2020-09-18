@@ -249,7 +249,7 @@ public class Stack<E> {
 
 Pada kasus pelanggaran LSP, disebutkan bahwa terdapat method turunan yang mendelegasikan ke method turunan lainnya.
 
-Perhatikan contoh [Square.java](../tree/master/src/fowler/oo_abusers/refused_bequest/before/Square.java) di package [`before`](../tree/master/src/fowler/oo_abusers/refused_bequest_2/before).
+Perhatikan contoh [Square.java](../tree/master/src/fowler/oo_abusers/refused_bequest_2/before/Square.java) di package [`before`](../tree/master/src/fowler/oo_abusers/refused_bequest_2/before).
 
 ```java
 @Override
@@ -267,7 +267,7 @@ Karena class Square memiliki invariant width dan height harus sama, maka class S
 
 Dalam kasus ini, penolakan warisan terjadi saat Square melakukan override pada fungsi setter parent-nya.
 
-Masalah terjadi ketika [code ini](../tree/master/src/fowler/oo_abusers/refused_bequest/before/RectangleTest.java) dijalankan:
+Masalah terjadi ketika [code ini](../tree/master/src/fowler/oo_abusers/refused_bequest_2/before/RectangleTest.java) dijalankan:
 
 ```java
 @Test
@@ -295,7 +295,7 @@ Fungsi foo mendapatkan area Square adalah 400 karena ketika width di-set 20, hei
 
 #### Penyelesaian
 
-Rectangle dan Square (dan Triangle) memiliki struktur yang serupa, dilakukan extract class, menjadi abstract class [Shape2D](../tree/master/src/fowler/oo_abusers/refused_bequest/after/Shape2D.java). Kemudian semua class lain menjadi subclass dari abstract class ini. Silakan cek code di package [`after`](../tree/master/src/fowler/oo_abusers/refused_bequest/after/).
+Rectangle dan Square (dan Triangle) memiliki struktur yang serupa, dilakukan extract class, menjadi abstract class [Shape2D](../tree/master/src/fowler/oo_abusers/refused_bequest_2/after/Shape2D.java). Kemudian semua class lain menjadi subclass dari abstract class ini. Silakan cek code di package [`after`](../tree/master/src/fowler/oo_abusers/refused_bequest_2/after/).
 
 ### Tambahan
 

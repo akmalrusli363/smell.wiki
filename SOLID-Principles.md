@@ -29,16 +29,38 @@ public class Rectangle {
 }
 ```
 
-Class ini melanggar prinsip SRP karena class `Rectangle` harus menanggung 
+Class ini melanggar prinsip SRP karena class `Rectangle` harus menjalankan 2 tugasnya yaitu menghitung luas/keliling sekaligus juga  menggambarkan persegi sekaligus. Sebagai alternatifnya, kita bisa pecahkan menjadi 2 class yaitu `Rectangle` dan `RectangleDrawer` sehingga ketika ada perubahan yang dirujuk pada perumusan persegi, maka kita cukup berfokuskan pada tanggung jawabnya class `Rectangle` maupun sebaliknya jika terkait dengan penggambaran persegi, maka difokuskan pada tanggung jawabnya class `RectangleDrawer`.
+
+```java
+public class Rectangle {
+  public double area() {
+    // obtain rectangle area
+  }
+  public double perimeter() {
+    // obtain rectangle perimeter
+  }
+}
+
+public class RectangleDrawer {
+  private Rectangle rectangle;
+  public RectangleDrawer(Rectangle rectangle) {
+    this.rectangle = rectangle;
+  }
+  public void draw(boolean fillShape) {
+    // draw rectangle
+  }
+}
+
+```
 
 
 ## Open/Closed Principle (OCP)
 
 > "Software entities (classes, modules, functions, etc.) should be open for extension, but closed for modification"
-> 
+>
 >  -- Robert C. Martin
 
-Prinsip ini disebutkan bahwa modul/class/abstraksi dapat ditambahkan fitur sebanyak-banyaknya tanpa harus menyentuh code-code yang telah kita kerjakan sebelumnya. Prinsip ini bertujuan agar class yang sudah dibuatkan sebelumnya tidak mengalami perubahan karena adanya penambahan class/object baru.
+Prinsip ini disebutkan bahwa modul/class/abstraksi dapat diimplementasikan oleh class mana saja tanpa harus menyentuh code-code yang telah kita kerjakan sebelumnya. Prinsip ini bertujuan agar class yang sudah dibuatkan sebelumnya tidak mengalami perubahan karena adanya penambahan class/object baru.
 
 Salah satu contoh kasus yang tentunya melanggar prinsip OCP adalah pada saat menentukan behavior/logic dari suatu object berdasarkan type/class yang diinginkan dari user dari class [ShapePrinter.java](../tree/master/src/fowler/oo_abusers/switch_statements/before/ShapePrinter.java) dan [CharNeededCounter.java](../tree/master/src/fowler/oo_abusers/switch_statements/before/CharNeededCounter.java).
 
@@ -70,13 +92,109 @@ if(shape.equalsIgnoreCase("square")){
 
 Di dalam contoh ini, if-else square dan triangle ada di 2 class. Pada kondisi nyata bila hal ini dibiarkan terjadi, if-else square dan triangle akan terus beranak-pinak bila ada kebutuhan logic lain.
 
-Salah satu cara tepat dalam menerapkam prinsip OCP adalah dengan [mengubah **Type Code** menjadi **Subclasses**](https://sourcemaking.com/refactoring/replace-type-code-with-subclasses) dengan membuatkan abstract class sesuai typenya beserta subclassnya yang diextend dari abstract superclass yang dibuat dan [mengubah Conditional statement menjadi Polymorphism](https://sourcemaking.com/refactoring/replace-conditional-with-polymorphism) dengan cukup memanggil abstract method yang sudah diimplementasikan di masing-masing subclass sehingga jika ada jenis/type/variasi baru, misalkan `Circle`, kita tinggal buatkan class dengan melakukan extends dari class `Shape`.
+Contoh kasus OCP lainnya adalah mengenai authentikasi User dalam sebuah game. Anggap username terdefinisikan memiliki format "[username]#[room_server]#[negara]". Ketika developer menginginkan adanya perubahan sistem terhadap penamaan tersebut, tentunya sangat dirugikan bila terjadi perubahan isi code secara signifikan  dan tentunya merusak isi-isi code di sekitaran line-of-statement dimana code tersebut diubah.
+
+```java
+public class GameAuthenticationService {
+  private static ArrayList<GameID> users = GameServices.fetchUsers(); //fetch from server
+
+  public static GameID getGameUserID(String username) {
+    if (!username.matches("^[A-Za-z0-9]+#[0-9]{3,3}#[A-Z]{2}")) {
+      throw new IllegalArgumentException("Wrong username!");
+    }
+
+    for (GameID user : users) {
+      if (!user.getUsername().equals(username)) {
+        return user;
+      }
+    }
+
+    throw new NoSuchElementException("User not exists!");
+  }
+}
+```
+
+Bagian sebagian programmer, hal seperti ini tampak lumrah untuk menempatkan match username sesuai dengan spesifikasi yang diinginkan pada game tersebut. Lah kalau developer minta username diubah menjadi hanya username dan negara? atau formatnya berubah menjadi role, username, dan room? Sungguh dengan code seperti itu sangat menyulitkan potensi class tersebut tetap bertahan bahkan masuk ke tahap "production" karena adanya perubahan yang berulang kali.
+
+Sebagai salah satu solusinya, kita dapat memisahkan proses matching username ke class baru bernama `GameIDFormat` dengan basis class `GameIDFormatBuilder` dimana dalam class tersebut akan ditampung regex-regex yang diinginkan oleh developer beserta prosesnya sehingga tidak menimbulkan perubahan-perubahan yang tidak diinginkan oleh class tersebut dan membuka peluang fitur tersebut untuk divariasikan dengan berbagai macam variasi penamaan yang diinginkan oleh game tersebut.
+
+```java
+public class GameAuthenticationService {
+  private static ArrayList<GameID> users = GameServices.fetchUsers(); //fetch from server
+
+  public static GameID getGameUserID(String username) {
+    if (matchGameIDFormat(username)) {
+      throw new IllegalArgumentException("Wrong username format!");
+    }
+
+    for (GameID user : users) {
+      if (!user.getUsername().equals(username)) {
+        return user;
+      }
+    }
+
+    throw new NoSuchElementException("User not exists!");
+  }
+
+  public static void matchGameIDFormat(String username) {
+    return new GameIDFormat(username).match();
+  }
+}
+
+public class GameIDFormat extends GameIDFormatBuilder {
+  private static String USERNAME_REGEX = "[A-Za-z0-9]+";
+  private static String ROOM_ID_REGEX = "[0-9]{3,5}";
+  private static String COUNTRY_REGEX = "[A-Z]{2}";
+  private static char HASH_FIELD_SEPARATOR = '#';
+
+  public GameIDFormat(String username) {
+    this(username, HASH_FIELD_SEPARATOR);
+  }
+
+  protected GameIDFormat(String username, char fieldSeparator) {
+    super(username, HASH_FIELD_SEPARATOR);
+  }
+
+  @Override
+  public boolean match() {
+    return match(USERNAME_REGEX, ROOM_ID_REGEX, COUNTRY_REGEX);
+  }
+}
+
+public abstract class GameIDFormatBuilder {
+  private String username;
+  private char fieldSeparator;
+
+  protected GameIDFormatBuilder(String username, char fieldSeparator) {
+    this.username = username;
+    this.fieldSeparator = fieldSeparator;
+  }
+
+  private String constructRegex(String... fieldRegexes) {
+    String constructedRegex = "^";
+    for (int i = 0; i < fieldRegexes.length; i++) {
+      constructedRegex = constructedRegex.concat(fieldRegexes[i])
+                           .concat(((i < fieldRegexes.length - 1) ? fieldSeparator : "") + "");
+    }
+    System.out.println(constructedRegex);
+    return constructedRegex;
+  }
+
+  protected boolean match(String... fieldRegexes) {
+    return username.matches(constructRegex(fieldRegexes));
+  }
+
+  public abstract boolean match();
+}
+```
+
+Dalam menerapkan prinsip OCP, salah satu cara tepat yang sering dilakukan oleh programmer adalah dengan [mengubah **Type Code** menjadi **Subclasses**](https://sourcemaking.com/refactoring/replace-type-code-with-subclasses) dengan membuatkan abstract class sesuai typenya beserta subclassnya yang diextend dari abstract superclass yang dibuat dan [mengubah Conditional statement menjadi Polymorphism](https://sourcemaking.com/refactoring/replace-conditional-with-polymorphism) dengan cukup memanggil abstract method yang sudah diimplementasikan di masing-masing subclass sehingga jika ada jenis/type/variasi baru, misalkan `Circle`, kita tinggal buatkan class dengan melakukan extends dari class `Shape`.
 
 ## Liskov Subtitution Principle (LSP)
 
 > "Objects in a program should be replaceable with instances of their subtypes without altering the correctness of that program."
 
-Dalam prinsip *Liskov Subtitution Principle*, setiap object dalam abstraksi/class dapat digantikan dengan object dalam subclassnya tanpa harus mengubah behavior/jalannya suatu program.
+Dalam prinsip *Liskov Subtitution Principle*, setiap object dalam abstraksi/class dapat digantikan dengan object dalam subclassnya tanpa harus mengubah behavior/jalannya suatu program. Selain itu, dalam LSP juga harus memastikan bahwa class-class yang diturunkan dari base class berjalan sesuai ekspektasi pemakai & keperluan base class itu sendiri.
 
 Misal terdapat hierarki class yang meliputi Unggas dimana dalam unggas terdapat Ayam, dan Bebek. Secara deklaratifnya, struktur class ini terdefinisikan sebagai berikut:
 
@@ -107,20 +225,71 @@ public class Bebek extends Unggas {
 }
 ```
 
-Dalam kasus ini, ketika suatu class ingin mendeklarasikan objek Unggas berjenis apapun (baik Ayam ataupun Bebek) dan memanggil behaviour secara umum, class cukup memanggil method abstract yang telah dideklarasikan oleh masing-masing subclassnya tanpa harus menentukan jenis apa yang harus dipilih untuk berinteraksi. Misalnya:
+Dalam kasus ini, ketika suatu class ingin mendeklarasikan objek Unggas berjenis apapun (baik Ayam ataupun Bebek) dan memanggil behavior secara umum, class cukup memanggil method abstract yang telah dideklarasikan oleh masing-masing subclassnya tanpa harus menentukan jenis apa yang harus dipilih untuk berinteraksi. Misalnya:
 
 ```java
-// benar dan dapat menerapkan prinsip polymorphism dengan tepat
+// Dapat meyakinkan user bahwa behavior yang dipanggil sesuai dengan pilihan user
 Unggas ternakUnggas = new Ayam();
 ...
-ternakUnggas.makan();
+ternakUnggas.makan(); // alias ((Ayam) ternakUnggas).makan();
 ```
+
+**Output**:
+```
+Makan cacing dan biji
+```
+
+Namun terkadang dalam kasus tertentu, mendelegasikan sebuah method yang diimplementasikan dari base class ke method abstract lain terkadang dapat menimbulkan keraguan secara konseptual bahkan menimbulkan penolakan inheritance meski tujuannya untuk menyamai apa yang diinginkan pengguna itu sendiri.
+
+Salah satu kasus pelanggaran LSP sendiri adalah `Rectangle` dan `Square` class case, dimana class `Square` merupakan subclass dari class `Rectangle`, namun saat mengatur panjang dan lebar dari `Square`, terdapat method yang mendelegasikan nilai tersebut ke method abstract lainnya.
+
+```java
+public class Rectangle {
+  private int width, height;
+  public Rectangle (int width, int height) {
+    setWidth(width);
+    setHeight(height);
+  }
+  public void setWidth(int width) {
+    this.width = width;
+  }
+  public void setHeight(int height) {
+    this.height = height;
+  }
+  public int getWidth(int width) {
+    return width;
+  }
+  public int getHeight(int height) {
+    return height;
+  }
+  public int area() {
+    return width * height;
+  }
+}
+
+public class Square extends Rectangle {
+  @Override
+  public void setWidth(int width) {
+    this.width = width;
+  }
+  @Override
+  public void setHeight(int height) {
+    setWidth(height);
+  }
+}
+```
+
+Pendelegasian isi method ke method lain dapat menimbulkan smell [Refused Bequest](Object-Orientation-Abusers#refused-bequest-liskov-substitution-violation) karena proses yang diinginkan method tersebut ternyata tidak sesuai dengan keinginan/tujuan dari base class tersebut. Untuk menyelesaikan masalah tersebut, lakukan extract class & buat basis class untuk menghindari adanya interrelative conflict antar kedua shape dan turunkan basis class kepada kedua class yang mempunyai konflik kepentingan.
+
+Untuk informasi mengenai pelanggaran LSP itu sendiri, dapat dilihat pada smell [Refused Bequest (Liskov Substitution Violation)](Object-Orientation-Abusers#refused-bequest-liskov-substitution-violation).
 
 ## Interface Segregation Principle (ISP)
 
 > "Many client-specific interfaces are better than one general-purpose interface."
-> 
+>
 >   -- Robert C. Martin
+
+![Interface Segregation Adapter](img/interface-segregation-adapter.png "Interface Segregation Adapter")
 
 Prinsip ini menegaskan bahwa interface hanya berisikan deklarasi method-method yang akan dipakai sesuai kebutuhan class pemakainya. Hal ini tentunya mencegah adanya interface yang terlalu besar dan memaksakan class-class pemakainya untuk memakai semua method yang dideklarasikan meski tidak semua class memerlukannya.
 
@@ -199,9 +368,9 @@ Sebagai contoh penerapan ISP yang tepat adalah kasus interface `Penelur` dan `Pe
 ## Dependency Inversion Principle (DIP)
 
 > A\. "High-level modules should not depend on low-level modules. Both should depend on abstractions (e.g. interfaces)."
-> 
+>
 > B\. "Abstractions should not depend on details. Details (concrete implementations) should depend on abstractions."
-> 
+>
 >  -- Robert C. Martin
 
 Prinsip ini memastikan bahwa class yang berada pada dasar hierarki (terutama abstract class) tidak boleh bergantung pada class-class implementasi dan sebaliknya, class-class seharusnya dan sebaiknya bergantung pada abstraksi (abstract class/interfaces) bukan pada class yang konkrit (mempunyai Object).
@@ -244,7 +413,7 @@ public class NasiGoreng extends Makanan {
 public class Indomie extends Makanan {
   @Override
   public void order() {
-    rebusMie()
+    rebusMie();
   }
 
   private void rebusMie() {
