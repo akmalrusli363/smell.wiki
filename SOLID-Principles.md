@@ -123,7 +123,11 @@ public class GameAuthenticationService {
   private static ArrayList<GameID> users = GameServices.fetchUsers(); //fetch from server
 
   public static GameID getGameUserID(String username) {
-    if (matchGameIDFormat(username)) {
+    return getGameUserID(username, new GameIDFormat());
+  }
+
+  public static GameID getGameUserID(String username, GameIDFormatBuilder gameIDFormat) {
+    if (matchGameIDFormat(username, gameIDFormat)) {
       throw new IllegalArgumentException("Wrong username format!");
     }
 
@@ -136,37 +140,31 @@ public class GameAuthenticationService {
     throw new NoSuchElementException("User not exists!");
   }
 
-  public static void matchGameIDFormat(String username) {
-    return new GameIDFormat(username).match();
+  public static boolean matchGameIDFormat(String username, GameIDFormatBuilder gameIDFormat) {
+    return gameIDFormat.match(username);
   }
 }
 
 public class GameIDFormat extends GameIDFormatBuilder {
-  private static String USERNAME_REGEX = "[A-Za-z0-9]+";
-  private static String ROOM_ID_REGEX = "[0-9]{3,5}";
-  private static String COUNTRY_REGEX = "[A-Z]{2}";
-  private static char HASH_FIELD_SEPARATOR = '#';
+  private static final String USERNAME_REGEX = "[A-Za-z0-9]+";
+  private static final String ROOM_ID_REGEX = "[0-9]{3,5}";
+  private static final String COUNTRY_REGEX = "[A-Z]{2}";
+  private static final char HASH_FIELD_SEPARATOR = '#';
 
-  public GameIDFormat(String username) {
-    this(username, HASH_FIELD_SEPARATOR);
-  }
-
-  protected GameIDFormat(String username, char fieldSeparator) {
-    super(username, HASH_FIELD_SEPARATOR);
+  public GameIDFormat() {
+    super(HASH_FIELD_SEPARATOR);
   }
 
   @Override
-  public boolean match() {
-    return match(USERNAME_REGEX, ROOM_ID_REGEX, COUNTRY_REGEX);
+  public boolean match(String username) {
+    return match(username, USERNAME_REGEX, ROOM_ID_REGEX, COUNTRY_REGEX);
   }
 }
 
 public abstract class GameIDFormatBuilder {
-  private String username;
   private char fieldSeparator;
 
-  protected GameIDFormatBuilder(String username, char fieldSeparator) {
-    this.username = username;
+  protected GameIDFormatBuilder(char fieldSeparator) {
     this.fieldSeparator = fieldSeparator;
   }
 
@@ -176,19 +174,38 @@ public abstract class GameIDFormatBuilder {
       constructedRegex = constructedRegex.concat(fieldRegexes[i])
                            .concat(((i < fieldRegexes.length - 1) ? fieldSeparator : "") + "");
     }
-    System.out.println(constructedRegex);
     return constructedRegex;
   }
 
-  protected boolean match(String... fieldRegexes) {
+  protected boolean match(String username, String... fieldRegexes) {
     return username.matches(constructRegex(fieldRegexes));
   }
 
-  public abstract boolean match();
+  public abstract boolean match(String username);
 }
 ```
 
 Dalam menerapkan prinsip OCP, salah satu cara tepat yang sering dilakukan oleh programmer adalah dengan [mengubah **Type Code** menjadi **Subclasses**](https://sourcemaking.com/refactoring/replace-type-code-with-subclasses) dengan membuatkan abstract class sesuai typenya beserta subclassnya yang diextend dari abstract superclass yang dibuat dan [mengubah Conditional statement menjadi Polymorphism](https://sourcemaking.com/refactoring/replace-conditional-with-polymorphism) dengan cukup memanggil abstract method yang sudah diimplementasikan di masing-masing subclass sehingga jika ada jenis/type/variasi baru, misalkan `Circle`, kita tinggal buatkan class dengan melakukan extends dari class `Shape`.
+
+Dalam kasus lanjutan, jika sewaktu-waktu class `GameAuthenticationService.java` menginginkan adanya fitur baru (terutama jika game tersebut ingin diintegrasikan dengan akun Steam/PlayStation Network/XBOX), maka class yang ingin dibuat dapat di`extend` dari abstract class `GameIDFormatBuilder.java` yang telah kita refactorkan sebelumnya. Misalnya pada contoh code dibawah:
+
+```java
+public class SteamIDFormat extends GameIDFormatBuilder {
+  private static final String USERNAME_REGEX = "[A-Za-z0-9]+";
+  private static final String STEAM_ID_REGEX = "[0-9]{8}";
+  private static final char HASH_FIELD_SEPARATOR = '#';
+
+  public GameIDFormat() {
+    super(HASH_FIELD_SEPARATOR);
+  }
+
+  @Override
+  public boolean match(String username) {
+    return match(username, USERNAME_REGEX, STEAM_ID_REGEX);
+  }
+}
+```
+
 
 ## Liskov Subtitution Principle (LSP)
 
