@@ -23,7 +23,7 @@ Seperti yang telah Anda pelajari di matakuliah Program Design Methods di semeste
 
 Smell ini terjadi bila ada sebuah method yang lebih sering mengakses data class lain ketimbang class sendiri. Class sendiri pun menjadi 'cemburu'. Bila hal ini terjadi, harus dipikirkan bagaimana cara mengusir method ini ke class lain tersebut.
 
-Pada contoh [Lecturer.java](../tree/master/src/fowler/couplers/before/Lecturer.java), terdapat method `isScored` yang hanya mengakses data examiner di class Exam.
+Pada contoh [Lecturer.java](../tree/master/src/fowler/couplers/feature_envy/before/Lecturer.java), terdapat method `isScored` yang hanya mengakses data examiner di class Exam.
 
 ```java
 public boolean isScored(Exam exam) {
@@ -41,8 +41,8 @@ Selain itu, code fragment ini pun dipindahkan juga ke fungsi `setScore` di class
 
 ```java
 if(this.isScored()) {
-    throw new IllegalArgumentException("exam already scored");
-  }
+  throw new IllegalArgumentException("exam already scored");
+}
 ```
 
 ### Tambahan
